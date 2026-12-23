@@ -1198,6 +1198,12 @@ nav button{position:relative;z-index:1;border-radius:18px;transition:color .3s}
   .wjazd-p,.wjazd-l,.dzien .gora::after,.dzien .sylw,.dzien .start::after{animation:none!important}
   .dzien .start::after{display:none}
 }
+
+/* 124: domyślny granat linku był nieczytelny na granatowym tle; osiem powodów
+   odpoczynku w sześciu kolumnach — „Zmęczenie" wystawało z kafelka */
+a{color:var(--acc)}
+#dRestBtns{display:grid!important;grid-template-columns:repeat(4,1fr)}
+#dRestBtns .note{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -2834,8 +2840,8 @@ function planWlasny(){ return !!(DB && DB.plan && !walidujPlan(DB.plan).length);
    („2026-08-06.10") jest długa, obcinała się w widoku i różniła od
    poprzedniej wersji jednym znakiem na końcu — nie dało się na oko
    stwierdzić, czy wgranie zadziałało. Licznik rośnie i widać go od razu. */
-const WERSJA = '123';
-const WERSJA_DATA = '2026-11-14';
+const WERSJA = '124';
+const WERSJA_DATA = '2026-12-23';
 const KEY = 'trening_v1';
 const SESKEY = 'trening_ses';        /* sesja w toku — osobno, zapisywana po każdej serii */
 let DB = null, SES = null, SUB = 'hub';
@@ -3962,6 +3968,27 @@ function phaseOf(w){
      przyszla by po nim, wiec tydzien ma sensowne serie i zakresy. */
   if(f === 2 && deloadPominiety(w)) return fazaCyklu(w + 1);
   return f;
+}
+
+/* PO PRZERWIE NIE MA CZEGO ODCIĄŻAĆ (124). 23 grudnia Filip po 20 dniach bez
+   siłowni („miałem pracowite dni na WAT") dostawał tydzień deloadu, bo tak
+   wypadł licznik tygodni — i to PO ścięciu ciężaru za przerwę, czyli dwa
+   razy lżej. Dziesięć dni to ten sam próg, od którego `drabinkaPrzerwy`
+   zaczyna obniżać ciężar.
+
+   Zapisuje się jak ręczne pominięcie: pierwszy trening po powrocie zeruje
+   przerwę, a tydzień ma zostać budową do końca. `deloadPoPrzerwie` pamięta,
+   że to już rozstrzygnięte — inaczej „Wróć do deloadu" cofałoby się samo. */
+function odwolajDeloadPoPrzerwie(){
+  const w = tydzienPlanu(), ost = DB.workouts[DB.workouts.length - 1];
+  if(fazaCyklu(w) !== 2 || !ost || ost.date > daysAgo(10)) return;
+  const st = DB.settings, byly = st.deloadPoPrzerwie || [];
+  if(deloadPominiety(w) || byly.indexOf(w) >= 0) return;
+  st.deloadPoPrzerwie = byly.concat([w]);
+  st.deloadPominiety = (st.deloadPominiety || []).concat([w]);
+  DB.nastepny = null;            /* plan był policzony dla deloadu */
+  ZAPIS_NR++;
+  save();
 }
 
 function pomijamDeload(){
@@ -6202,7 +6229,8 @@ function renderDeload(){
   const jutro = fazaCyklu(w + 1) === 2 && !deloadPominiety(w + 1);
 
   if(teraz && deloadPominiety(w))
-    return '<div class="tip"><b>Deload pominięty</b> — ten tydzień idzie jak '+
+    return '<div class="tip"><b>'+((DB.settings.deloadPoPrzerwie || []).indexOf(w) >= 0
+      ? 'Deload odwołany — wracasz po przerwie' : 'Deload pominięty')+'</b> — ten tydzień idzie jak '+
       esc((PHASES[phaseOf(w)] || {}).n || '')+': normalne serie i ciężary.'+
       '<div style="margin-top:8px"><button class="btn ghost sm" '+
       'onclick="cofnijPominiecieDeloadu()">Wróć do deloadu</button></div></div>';
@@ -6974,7 +7002,12 @@ function zakwasyDnia(day, data){
 }
 
 /* Dni z bojami, które bez pilnowania wypadały z rotacji (115), i próg. */
-const BOJ_CZEKA_DNI = ['W', 'M'];
+/* N od 124: 23 grudnia nóg nie było od 74 dni. Każda przerwa ≥ 7 dni zaczyna
+   rotację od góry (decyzja Filipa po Chorwacji), a z dwóch treningów na dwa
+   tygodnie drugi zabierały W albo M — symulacja: 10 sesji, zero nóg.
+   Pierwszy trening po powrocie dalej jest na górę, potem idzie ten z dni
+   N/W/M, który czeka najdłużej. */
+const BOJ_CZEKA_DNI = ['N', 'W', 'M'];
 const BOJ_CZEKA_PO = 12;
 function glownyBojDnia(d){
   const sl = ((PLAN[d] || {}).slots || []).find(x => x.fixed && x.lab === 'Główny bój');
@@ -7213,9 +7246,10 @@ function suggestNext(naJutro){
      Nie po tygodniowej przerwie (rotacja i tak startuje od nowa), nie dla
      dnia, który był wczoraj tą samą partią albo boli, i tylko gdy bój czeka
      DŁUŻEJ niż dzień z rotacji — inaczej nogi wypadałyby w nieskończoność. */
-  if(!odNowa && day && BOJ_CZEKA_DNI.indexOf(day) < 0){
+  if(!odNowa && day && day !== 'W' && day !== 'M'){
     const czeka = BOJ_CZEKA_DNI.filter(d => dozwolone.includes(d) && dniOd(d) >= BOJ_CZEKA_PO &&
-        dniOd(d) < 999 && dniOd(d) > dniOd(day) && !yest.includes(PLAN[d].grp) && !bolace(PLAN[d].grp))
+        dniOd(d) < 999 && dniOd(d) > dniOd(day) && !yest.includes(PLAN[d].grp) && !bolace(PLAN[d].grp) &&
+        !(PLAN[d].grp === 'nogi' && poBiegu.ciezko))      /* nogi po ciężkim biegu czekają dalej */
       .sort((a, b) => dniOd(b) - dniOd(a));
     if(czeka.length){
       const z = day; day = czeka[0];
@@ -7295,10 +7329,12 @@ function suggestNext(naJutro){
 
   const d0 = DB.daily.find(x=>x.date===ref) || DB.daily.find(x=>x.date===przesun(ref,-1));
   if(d0){
+    /* zegarek jeszcze nic nie przysłał → to noc wczorajsza, i tak ma być napisane */
+    const sen = 'Sen '+fmtKg(d0.sleep)+' h'+(d0.date===ref ? '' : ' (wczoraj)');
     if(d0.sleep!=null && d0.sleep<6)
-      notes.push(['bad','Sen '+d0.sleep+' h. Zostań na RPE 7, odpuść serie na maksa. Przy takim niedospaniu ryzyko kontuzji rośnie, a i tak nie zbudujesz nic więcej.']);
+      notes.push(['bad',sen+'. Zostań na RPE 7, odpuść serie na maksa. Przy takim niedospaniu ryzyko kontuzji rośnie, a i tak nie zbudujesz nic więcej.']);
     else if(d0.sleep!=null && d0.sleep<6.8)
-      notes.push(['warn','Sen '+d0.sleep+' h — poniżej optimum. Zejdź o jeden stopień RPE.']);
+      notes.push(['warn',sen+' — poniżej optimum. Zejdź o jeden stopień RPE.']);
     if(d0.bb!=null && d0.bb<40)
       notes.push(['warn','Body Battery '+d0.bb+'. Rozważ skrócenie treningu do trzech pierwszych ćwiczeń.']);
   }
@@ -7488,6 +7524,7 @@ function bezpiecznie(nazwa, f){
 }
 
 function renderSub(){
+  odwolajDeloadPoPrzerwie();
   const p=phaseOf(tydzienPlanu());
   /* Plakietka „T4" pokazywała tydzień KALENDARZA, a raport pod nią — tydzień
      PLANU. Po tygodniu bez siłowni różniły się o jeden i nie dało się zgadnąć,
@@ -10592,7 +10629,7 @@ function radaBiegowa(){
   if(hist.length >= 2 && teraz > 0){
     const sr = hist.reduce((a,b)=>a+b,0)/hist.length;
     if(teraz > sr*1.3)
-      out.push(['warn','W tym tygodniu masz '+teraz.toFixed(1)+' km przy średniej '+sr.toFixed(1)+' km '+
+      out.push(['warn','W tym tygodniu masz '+fmtKg(teraz)+' km przy średniej '+fmtKg(sr)+' km '+
         'z ostatnich tygodni — to skok o '+Math.round((teraz/sr-1)*100)+'%. '+
         'Kontuzje biegowe biorą się właśnie z takich przeskoków. Resztę tygodnia przebiegaj spokojnie.']);
   }
@@ -10663,12 +10700,12 @@ function renderRun(){
         : '')+
       '</div>'+
     '<button class="btn rn" style="margin-top:12px" onclick="saveRun()">Zapisz aktywność</button></div>';
-  h+='<h2>Biegi w tym tygodniu ('+mine.length+'/2)</h2><div class="card">';
+  h+='<h2>Ostatnie biegi · w tym tygodniu '+mine.length+' z 2</h2><div class="card">';
   const all=DB.runs.slice(-10).reverse();
   h+= all.length ? all.map(x=>{
     const pace=(x.dist&&x.time)?(x.time/x.dist):null;
     const bits=[x.type];
-    if(x.dist) bits.push(x.dist+' km');
+    if(x.dist) bits.push(String(x.dist).replace('.', ',')+' km');
     if(x.time) bits.push(Math.round(x.time)+' min');
     if(pace) bits.push(Math.floor(pace)+':'+String(Math.round((pace%1)*60)).padStart(2,'0')+' /km');
     if(x.hr) bits.push(x.hr+' bpm');
@@ -13778,7 +13815,7 @@ function renderReport(){
   let h='<div class="tip"><b>Tydzień '+wPlanu+' planu</b> · '+PHASES[p].n+
     ' · dane z '+plDate(ws)+' – '+plDate(we)+
     (stracone > 0 ? '<div class="hm" style="margin-top:4px">W kalendarzu to tydzień '+w+'. '+
-      (stracone === 1 ? 'Tydzień' : stracone+' tygodnie')+
+      (stracone === 1 ? 'Tydzień' : stracone+(/^([2-4]|[2-9][2-4])$/.test(stracone) ? ' tygodnie' : ' tygodni'))+
       ' bez siłowni nie przesuwa fazy, więc plan liczy '+wPlanu+'.</div>' : '')+'</div>'+
     /* Pigułka przesuwa się od poprzedniej sekcji do nowej (114): rysujemy ją
        w starym miejscu, a po wstawieniu HTML przestawiamy — przejście robi CSS. */
@@ -13869,10 +13906,10 @@ function renderReport(){
     const kaf = (wart, etyk, stan) =>
       '<div><b class="'+(stan||'')+'">'+wart+'</b><span>'+etyk+'</span></div>';
     const kafle = [];
-    if(sl!=null) kafle.push(kaf(sl.toFixed(1), 'SEN (H)', sl>=7?'ok':sl>=6.5?'':'bad'));
+    if(sl!=null) kafle.push(kaf(fmtKg(sl), 'SEN (H)', sl>=7?'ok':sl>=6.5?'':'bad'));
     if(hv!=null) kafle.push(kaf(Math.round(hv), 'HRV', hvP?(hv>hvP?'ok':hv<hvP*.9?'bad':''):''));
     if(rh!=null) kafle.push(kaf(Math.round(rh), 'TĘTNO SP.', rhP?(rh<rhP?'ok':rh>rhP+2?'bad':''):''));
-    if(wg!=null) kafle.push(kaf(wg.toFixed(1), 'WAGA (KG)', ''));
+    if(wg!=null) kafle.push(kaf(fmtKg(wg), 'WAGA (KG)', ''));
     if(st!=null && kafle.length < 4) kafle.push(kaf(Math.round(st/1000)+'k', 'KROKI', ''));
     if(sek === 'tydzien' && kafle.length){
       h+='<h2>Regeneracja</h2><div class="stat4">'+kafle.slice(0,4).join('')+'</div>'+
@@ -13909,7 +13946,7 @@ function renderReport(){
 
   const flags=[];
   if(curDays<2&&new Date().getDay()>=5) flags.push(['warn','Mało treningów w tym tygodniu — '+curDays+' z 4.']);
-  if(sl!=null&&sl<6.5) flags.push(['bad','Średni sen '+sl.toFixed(1)+' h. Poniżej 6,5 h spada synteza białek i rośnie ryzyko kontuzji. To zwykle pierwszy powód, dla którego progresja staje.']);
+  if(sl!=null&&sl<6.5) flags.push(['bad','Średni sen '+fmtKg(sl)+' h. Poniżej 6,5 h spada synteza białek i rośnie ryzyko kontuzji. To zwykle pierwszy powód, dla którego progresja staje.']);
   if(rh!=null&&rhP!=null&&rh>rhP+3) flags.push(['warn','Tętno spoczynkowe wyższe o '+Math.round(rh-rhP)+' uderzeń niż tydzień temu.']);
   if(hv!=null&&hvP!=null&&hv<hvP*.85) flags.push(['warn','HRV spadło o '+Math.round((1-hv/hvP)*100)+'%.']);
   if(pv>0&&cv<pv*.75&&cur.length>=3&&p!==2) flags.push(['warn','Objętość spadła o '+Math.round((1-cv/pv)*100)+'% mimo pełnego tygodnia.']);
