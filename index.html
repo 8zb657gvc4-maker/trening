@@ -1277,6 +1277,19 @@ nav button.on svg{filter:none}
 /* przerwa na cały ekran: bez miętowej poświaty; łuk atramentem, po czasie zielony */
 .pp-ring circle#ppLuk{filter:none}
 .sk-medal,.km-medal{background:var(--txt)!important;box-shadow:none!important}
+/* wybór planu (127) */
+.plg{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.plg b{font-size:18px}
+.plg em{font-style:normal;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--acc);color:var(--on-acc)}
+.plg em.pol{background:none;color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+#planyBody details{border-top:1px solid var(--line);margin-top:10px}
+#planyBody details + details{margin-top:0}
+#planyBody summary{padding:13px 0;font-weight:600;font-size:15px;cursor:pointer}
+#planyBody summary small{display:block;color:var(--dim);font-size:12.5px;font-weight:400;margin-top:2px}
+#planyBody details .wrz{padding-left:0;padding-right:0}
+#planyBody .btn{margin-top:12px}
+.plc{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:14px}
+.plc span:last-child{color:var(--dim);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1349,6 +1362,9 @@ nav button.on svg{filter:none}
 
   <!-- CALY PLAN — zawsze dostepny -->
   <div class="sub" id="s-plan"><div id="planBody"></div></div>
+
+  <!-- WYBÓR PLANU (127) -->
+  <div class="sub" id="s-plany"><div id="planyBody"></div></div>
 
   <!-- HISTORIA ĆWICZENIA -->
   <div class="sub" id="s-hist"><div id="histBody"></div></div>
@@ -2543,6 +2559,156 @@ const DOMYSLNY_PLAN = {
      pool:['Unoszenie bokiem na wyciągu','Unoszenie hantli bokiem'],
      t:['2×15','2×12-15','2×15','2×12-15'],
      s:[2,2,2,2], rr:[[15,15],[12,15],[15,15],[12,15]]}
+  ]},
+
+  /* DNI GOTOWYCH PLANÓW (127). Filip, 29 grudnia: „możesz jakąś zakładkę
+     zrobić, gdzie dobieram sobie plan, jaki chcę robić… ten mój, to będzie mój
+     plan, zrobić swój jakiś upper, lower, albo inne jakieś splity".
+
+     `gotowy` znaczy: dzień istnieje zawsze (historia musi umieć go nazwać),
+     ale do rotacji wchodzi tylko z wybranym planem — patrz SPLITY. Ćwiczenia
+     według tego, co Filip już powiedział: hack squat zamiast przysiadu,
+     wiosłowanie na maszynie albo wyciągu, góra klatki przed barkami, izolacja
+     po wielostawowych, bez hip thrustów; dipy raz w tygodniu
+     i nigdy w dniu P. Ciężary liczą się
+     z historii ćwiczenia, więc zmiana planu niczego nie zeruje. */
+  U: { name:'Góra 1 — klatka i plecy', grp:'gora', gotowy:true, slots:[
+    {id:'U1', lab:'Główny bój', fixed:'Wyciskanie leżąc',
+     t:['3×8 RPE6','3×6-8 RPE8','2×8 RPE5','3×5-6 RPE8'],
+     s:[3,3,2,3], rr:[[8,8],[6,8],[8,8],[5,6]]},
+    {id:'U2', lab:'Ciąg poziomy', pool:['Wiosłowanie na maszynie','Wiosłowanie na wyciągu'],
+     t:['3×10 RPE6','3×8-10 RPE8','2×10 RPE5','3×8-10 RPE8'],
+     s:[3,3,2,3], rr:[[10,10],[8,10],[10,10],[8,10]]},
+    {id:'U3', lab:'Klatka — góra', pool:['Wyciskanie hantli, skos','Brama dół→góra'],
+     t:['3×10 RPE6','3×8-10 RPE8','2×10 RPE5','3×8-10 RPE8'],
+     s:[3,3,2,3], rr:[[10,10],[8,10],[10,10],[8,10]]},
+    {id:'U4', lab:'Ciąg pionowy', pool:['Ściąganie drążka','Ściąganie wąsko podchwytem'],
+     t:['3×12 RPE6','3×10-12 RPE8','2×12 RPE5','3×10-12 RPE8'],
+     s:[3,3,2,3], rr:[[12,12],[10,12],[12,12],[10,12]]},
+    {id:'U5', lab:'Bark — bok', upadek:true, pool:['Unoszenie bokiem na wyciągu','Unoszenie hantli bokiem'],
+     t:['3×15','3×12-15','2×15','3×12-15'],
+     s:[3,3,2,3], rr:[[15,15],[12,15],[15,15],[12,15]]},
+    {id:'U6', lab:'Triceps — głowa długa', upadek:true, pool:['Prostowanie zza głowy wyciąg','Francuskie zza głowy'],
+     t:['2×12','2×10-12','1×12','2×10-12'],
+     s:[2,2,1,2], rr:[[12,12],[10,12],[12,12],[10,12]]},
+    {id:'U7', lab:'Biceps — młotkowe', upadek:true, pool:['Uginanie młotkowe','Uginanie młotkowe na wyciągu'],
+     t:['2×12','2×10-12','1×12','2×10-12'],
+     s:[2,2,1,2], rr:[[12,12],[10,12],[12,12],[10,12]]}
+  ]},
+  L: { name:'Dół 1 — hack squat i rumuński', grp:'nogi', gotowy:true, slots:[
+    {id:'L1', lab:'Główny bój', fixed:'Hack squat',
+     t:['3×8 RPE6','3×6-8 RPE8','2×8 RPE5','3×5-6 RPE8'],
+     s:[3,3,2,3], rr:[[8,8],[6,8],[8,8],[5,6]]},
+    {id:'L2', lab:'Tył uda — biodro', pool:['Martwy ciąg rumuński'],
+     t:['3×10 RPE6','3×8-10 RPE7','2×10 RPE5','3×6-8 RPE8'],
+     s:[3,3,2,3], rr:[[10,10],[8,10],[10,10],[6,8]]},
+    {id:'L3', lab:'Czworogłowe — maszyna', pool:['Wypychanie nogami','Prostowanie nóg'],
+     t:['2×12 RPE6','2×10-12 RPE8','1×12 RPE5','2×10-12 RPE8'],
+     s:[2,2,1,2], rr:[[12,12],[10,12],[12,12],[10,12]]},
+    {id:'L4', lab:'Dwugłowe — zginanie kolana', upadek:true, pool:['Uginanie nóg siedząc','Uginanie nogi stojąc'],
+     t:['3×12','3×10-12','2×12','3×10-12'],
+     s:[3,3,2,3], rr:[[12,12],[10,12],[12,12],[10,12]]},
+    {id:'L5', lab:'Łydki — stojąc', upadek:true, pool:['Wspięcia na palce stojąc','Wspięcia na palce jednonóż'],
+     t:['2×15','2×12-15','1×15','2×12-15'],
+     s:[2,2,1,2], rr:[[15,15],[12,15],[15,15],[12,15]]},
+    {id:'L6', lab:'Łydki — siedząc', upadek:true, pool:['Wspięcia na palce siedząc','Wspięcia siedząc z obciążeniem'],
+     t:['2×15','2×12-15','1×15','2×12-15'],
+     s:[2,2,1,2], rr:[[15,15],[12,15],[15,15],[12,15]]},
+    {id:'L7', lab:'Tułów — brzuch', upadek:true, pool:['Allahy na wyciągu','Unoszenie nóg w zwisie'],
+     t:['2×15','2×12-15','1×15','2×12-15'],
+     s:[2,2,1,2], rr:[[15,15],[12,15],[15,15],[12,15]]}
+  ]},
+  Q: { name:'Góra 2 — barki i plecy', grp:'gora', gotowy:true, slots:[
+    {id:'Q1', lab:'Główny bój', fixed:'Smith skośny',
+     t:['3×8 RPE6','3×6-8 RPE8','2×8 RPE5','3×5-6 RPE8'],
+     s:[3,3,2,3], rr:[[8,8],[6,8],[8,8],[5,6]]},
+    {id:'Q2', lab:'Ciąg pionowy', pool:['Podciąganie','Ściąganie drążka'],
+     t:['3×6-8 RPE6','3×6-10 RPE8','2×6 RPE5','3×5-8 RPE8'],
+     s:[3,3,2,3], rr:[[6,8],[6,10],[6,6],[5,8]]},
+    {id:'Q3', lab:'Bark — wyciskanie', pool:['Wyciskanie hantli nad głowę','Arnold press'],
+     t:['3×10 RPE6','3×8-10 RPE8','2×10 RPE5','3×8-10 RPE8'],
+     s:[3,3,2,3], rr:[[10,10],[8,10],[10,10],[8,10]]},
+    {id:'Q4', lab:'Ciąg poziomy', pool:['Wiosłowanie na wyciągu','Wiosłowanie na maszynie'],
+     t:['3×12 RPE6','3×10-12 RPE8','2×12 RPE5','3×10-12 RPE8'],
+     s:[3,3,2,3], rr:[[12,12],[10,12],[12,12],[10,12]]},
+    {id:'Q7', lab:'Triceps — wielostawowe', pool:['Dipy','Dipy na maszynie'],
+     t:['2×10 RPE6','2×8-12 RPE8','2×10 RPE5','2×8-12 RPE8'],
+     s:[2,2,2,2], rr:[[10,10],[8,12],[10,10],[8,12]]},
+    {id:'Q5', lab:'Bark — tył', upadek:true, pool:['Face pull','Odwrotne rozpiętki na maszynie'],
+     t:['3×15','3×12-15','2×15','3×12-15'],
+     s:[3,3,2,3], rr:[[15,15],[12,15],[15,15],[12,15]]},
+    {id:'Q6', lab:'Biceps — spider curl', upadek:true, pool:['Spider curl','Spider curl na wyciągu'],
+     t:['2×15','2×12-15','1×15','2×12-15'],
+     s:[2,2,1,2], rr:[[15,15],[12,15],[15,15],[12,15]]}
+  ]},
+  R: { name:'Dół 2 — suwnica i tył uda', grp:'nogi', gotowy:true, slots:[
+    {id:'R1', lab:'Główny bój', fixed:'Wypychanie nogami',
+     t:['3×10 RPE6','3×8-10 RPE8','2×10 RPE5','3×8-10 RPE8'],
+     s:[3,3,2,3], rr:[[10,10],[8,10],[10,10],[8,10]]},
+    {id:'R2', lab:'Dwugłowe — zginanie kolana', upadek:true, pool:['Uginanie nóg leżąc','Uginanie nóg siedząc'],
+     t:['3×12','3×10-12','2×12','3×10-12'],
+     s:[3,3,2,3], rr:[[12,12],[10,12],[12,12],[10,12]]},
+    {id:'R3', lab:'Prostowniki grzbietu', pool:['Ławka rzymska'],
+     t:['3×12','3×10-12','2×12','3×10-12'],
+     s:[3,3,2,3], rr:[[12,12],[10,12],[12,12],[10,12]]},
+    {id:'R4', lab:'Czworogłowe — izolacja', upadek:true, pool:['Prostowanie nóg'],
+     t:['2×15','2×12-15','1×15','2×12-15'],
+     s:[2,2,1,2], rr:[[15,15],[12,15],[15,15],[12,15]]},
+    {id:'R5', lab:'Łydki — stojąc', upadek:true, pool:['Wspięcia na palce stojąc','Wspięcia na palce jednonóż'],
+     t:['2×15','2×12-15','1×15','2×12-15'],
+     s:[2,2,1,2], rr:[[15,15],[12,15],[15,15],[12,15]]},
+    {id:'R6', lab:'Łydki — siedząc', upadek:true, pool:['Wspięcia na palce siedząc','Wspięcia siedząc z obciążeniem'],
+     t:['2×15','2×12-15','1×15','2×12-15'],
+     s:[2,2,1,2], rr:[[15,15],[12,15],[15,15],[12,15]]},
+    {id:'R7', lab:'Tułów — brzuch', upadek:true, pool:['Ab wheel','Plank'],
+     t:['2×40s','2×50s','1×40s','2×60s'],
+     s:[2,2,1,2], rr:[[40,40],[50,50],[40,40],[60,60]]}
+  ]},
+  H: { name:'Całe ciało A — hack squat i ławka', grp:'cale', gotowy:true, slots:[
+    {id:'H1', lab:'Główny bój', fixed:'Hack squat',
+     t:['3×8 RPE6','3×6-8 RPE8','2×8 RPE5','3×5-6 RPE8'],
+     s:[3,3,2,3], rr:[[8,8],[6,8],[8,8],[5,6]]},
+    {id:'H2', lab:'Klatka', fixed:'Wyciskanie leżąc',
+     t:['3×8 RPE6','3×6-8 RPE8','2×8 RPE5','3×5-6 RPE8'],
+     s:[3,3,2,3], rr:[[8,8],[6,8],[8,8],[5,6]]},
+    {id:'H3', lab:'Ciąg pionowy', pool:['Podciąganie','Ściąganie drążka'],
+     t:['3×6-8 RPE6','3×6-10 RPE8','2×6 RPE5','3×5-8 RPE8'],
+     s:[3,3,2,3], rr:[[6,8],[6,10],[6,6],[5,8]]},
+    {id:'H4', lab:'Dwugłowe — zginanie kolana', upadek:true, pool:['Uginanie nóg siedząc','Uginanie nogi stojąc'],
+     t:['2×12','2×10-12','1×12','2×10-12'],
+     s:[2,2,1,2], rr:[[12,12],[10,12],[12,12],[10,12]]},
+    {id:'H5', lab:'Bark — bok', upadek:true, pool:['Unoszenie bokiem na wyciągu','Unoszenie hantli bokiem'],
+     t:['3×15','3×12-15','2×15','3×12-15'],
+     s:[3,3,2,3], rr:[[15,15],[12,15],[15,15],[12,15]]},
+    {id:'H6', lab:'Triceps — głowa długa', upadek:true, pool:['Prostowanie zza głowy wyciąg','Francuskie zza głowy'],
+     t:['2×12','2×10-12','1×12','2×10-12'],
+     s:[2,2,1,2], rr:[[12,12],[10,12],[12,12],[10,12]]},
+    {id:'H7', lab:'Łydki', upadek:true, pool:['Wspięcia na palce stojąc','Wspięcia na palce siedząc'],
+     t:['2×15','2×12-15','1×15','2×12-15'],
+     s:[2,2,1,2], rr:[[15,15],[12,15],[15,15],[12,15]]}
+  ]},
+  J: { name:'Całe ciało B — rumuński i skos', grp:'cale', gotowy:true, slots:[
+    {id:'J1', lab:'Główny bój', fixed:'Martwy ciąg rumuński',
+     t:['3×10 RPE6','3×8-10 RPE7','2×10 RPE5','3×6-8 RPE8'],
+     s:[3,3,2,3], rr:[[10,10],[8,10],[10,10],[6,8]]},
+    {id:'J2', lab:'Klatka — góra', fixed:'Smith skośny',
+     t:['3×8 RPE6','3×6-8 RPE8','2×8 RPE5','3×5-6 RPE8'],
+     s:[3,3,2,3], rr:[[8,8],[6,8],[8,8],[5,6]]},
+    {id:'J3', lab:'Ciąg poziomy', pool:['Wiosłowanie na maszynie','Wiosłowanie na wyciągu'],
+     t:['3×10 RPE6','3×8-10 RPE8','2×10 RPE5','3×8-10 RPE8'],
+     s:[3,3,2,3], rr:[[10,10],[8,10],[10,10],[8,10]]},
+    {id:'J4', lab:'Czworogłowe — maszyna', pool:['Wypychanie nogami','Prostowanie nóg'],
+     t:['2×12 RPE6','2×10-12 RPE8','1×12 RPE5','2×10-12 RPE8'],
+     s:[2,2,1,2], rr:[[12,12],[10,12],[12,12],[10,12]]},
+    {id:'J5', lab:'Bark — tył', upadek:true, pool:['Face pull','Odwrotne rozpiętki na maszynie'],
+     t:['3×15','3×12-15','2×15','3×12-15'],
+     s:[3,3,2,3], rr:[[15,15],[12,15],[15,15],[12,15]]},
+    {id:'J6', lab:'Biceps', upadek:true, pool:['Spider curl','Uginanie młotkowe'],
+     t:['2×12','2×10-12','1×12','2×10-12'],
+     s:[2,2,1,2], rr:[[12,12],[10,12],[12,12],[10,12]]},
+    {id:'J7', lab:'Tułów — brzuch', upadek:true, pool:['Allahy na wyciągu','Unoszenie nóg w zwisie'],
+     t:['2×15','2×12-15','1×15','2×12-15'],
+     s:[2,2,1,2], rr:[[15,15],[12,15],[15,15],[12,15]]}
   ]}
 };
 
@@ -2616,6 +2782,43 @@ const LIB_MASA_WLASNA = {
    sprzed miesiąca i nikt by już nie wiedział, co naprawdę zrobił. Dlatego
    dochodzą nowe litery E i F, a C zostaje jako wycofany. */
 const DOMYSLNY_ORDER = ['P','G','N','W','M'];
+
+/* PLANY DO WYBORU (127). Podział dobiera się do liczby treningów w tygodniu:
+   przy równej liczbie serii sam podział nie robi istotnej różnicy (Ramos-Campo
+   i in. 2024), a Filip od sierpnia trenuje ok. 2 razy w tygodniu przy planie
+   na pięć. `od`–`do` to liczba treningów w tygodniu, dla której plan ma sens.
+   Pusta lista dni = własny układ, dni siedzą w DB.settings.mojeDni. */
+const SPLITY = {
+  moj:    {n:'Mój plan', od:5, do:5, dni:DOMYSLNY_ORDER,
+           o:'Push, pull, nogi, push, pull. Najwięcej serii na górę — pod warunkiem że chodzisz 5 razy w tygodniu.'},
+  cale:   {n:'Całe ciało', od:2, do:3, dni:['H','J'],
+           o:'Dwa treningi na zmianę, każdy na całe ciało. Opuszczony dzień nie zostawia żadnej partii bez pracy.'},
+  goradol:{n:'Góra / dół', od:4, do:4, dni:['U','L','Q','R'],
+           o:'Dwa razy góra, dwa razy nogi. Każda partia dwa razy w tygodniu.'},
+  ppl:    {n:'Push / pull / nogi', od:3, do:3, dni:['P','G','L'],
+           o:'Trzy długie dni, każda partia raz w tygodniu. Dni push i pull te same co w Twoim planie.'},
+  wlasny: {n:'Własny układ', dni:[],
+           o:'Sam wybierasz dni i ich kolejność.'}
+};
+function dniWlasne(){
+  const l = (DB && DB.settings && Array.isArray(DB.settings.mojeDni)) ? DB.settings.mojeDni : [];
+  return l.filter((d, i) => l.indexOf(d) === i && DOMYSLNY_PLAN[d] && !DOMYSLNY_PLAN[d].wycofany && !DOMYSLNY_PLAN[d].pozaRotacja);
+}
+/* Nieznany plan albo własny układ z mniej niż dwoma dniami = „Mój plan":
+   rotacja nie może zostać pusta. */
+function splitId(){
+  const id = DB && DB.settings && DB.settings.split;
+  if(!Object.prototype.hasOwnProperty.call(SPLITY, id || '')) return 'moj';
+  return id === 'wlasny' && dniWlasne().length < 2 ? 'moj' : id;
+}
+function dniSplitu(id){ return id === 'wlasny' ? dniWlasne() : SPLITY[id].dni; }
+/* Czy partie dwóch dni się pokrywają (zasada 48 h). „Góra" to push i pull
+   naraz, „całe ciało" zahacza o wszystko. */
+function kolidujaPartie(a, b){
+  if(a === b || a === 'cale' || b === 'cale') return true;
+  return (a === 'gora' && b !== 'nogi') || (b === 'gora' && a !== 'nogi');
+}
+const NAZWA_PARTII = {gora:'góra', cale:'całe ciało'};
 
 /* OPISY FAZ SA DLA CZLOWIEKA, WIEC MUSZA BYC PRAWDZIWE.
 
@@ -2910,8 +3113,12 @@ function zastosujPlan(){
      Bez tego filtra wycofane C wróciłoby tu tylnymi drzwiami — jako
      „dzień spoza listy", doklejany na koniec. */
   const klucze = Object.keys(PLAN).filter(k => !(PLAN[k] || {}).wycofany && !(PLAN[k] || {}).pozaRotacja);
-  const chciana = (p.order || DOMYSLNY_ORDER).filter(k => klucze.includes(k));
-  ORDER  = chciana.concat(klucze.filter(k => !chciana.includes(k)));
+  /* Wbudowany plan: rotację wyznacza wybór z ekranu „Wybierz plan" (127).
+     Plan wczytany z pliku ma pierwszeństwo i swoją kolejność. */
+  const chciana = (p.order || (p.plan ? DOMYSLNY_ORDER : dniSplitu(splitId()))).filter(k => klucze.includes(k));
+  /* `gotowy` nie dokleja się na koniec — inaczej dni wszystkich planów
+     weszłyby do jednej rotacji. */
+  ORDER  = chciana.concat(klucze.filter(k => !chciana.includes(k) && (p.plan ? !PLAN[k].gotowy : false)));
   oczyscNastepny();
 }
 
@@ -2933,7 +3140,7 @@ function zastosujPlan(){
 function oczyscNastepny(){
   if(typeof DB === 'undefined' || !DB || !DB.nastepny) return;
   const d = PLAN[DB.nastepny.dzien];
-  if(!d || d.wycofany) DB.nastepny = null;
+  if(!d || d.wycofany || (!d.pozaRotacja && !ORDER.includes(DB.nastepny.dzien))) DB.nastepny = null;
 }
 function planWlasny(){ return !!(DB && DB.plan && !walidujPlan(DB.plan).length); }
 
@@ -2941,7 +3148,7 @@ function planWlasny(){ return !!(DB && DB.plan && !walidujPlan(DB.plan).length);
    („2026-08-06.10") jest długa, obcinała się w widoku i różniła od
    poprzedniej wersji jednym znakiem na końcu — nie dało się na oko
    stwierdzić, czy wgranie zadziałało. Licznik rośnie i widać go od razu. */
-const WERSJA = '126';
+const WERSJA = '127';
 const WERSJA_DATA = '2026-12-29';
 const KEY = 'trening_v1';
 const SESKEY = 'trening_ses';        /* sesja w toku — osobno, zapisywana po każdej serii */
@@ -5633,6 +5840,7 @@ function renderPlanPelny(){
   DB.workouts.forEach(w => { if(ORDER.indexOf(w.day) >= 0) kiedy[w.day] = w.date; });
 
   let h = '<h2>Plan treningowy</h2>'+
+    '<div class="lista" style="margin-bottom:12px">'+wierszPlanu()+'</div>'+
     '<div class="tip"><b>Rotacja '+ORDER.length+'-dniowa</b> · '+ORDER.join(' → ')+
     '<div class="hm" style="margin-top:4px">Tydzień '+tydzienPlanu()+' planu · faza '+
     esc(faza)+'. Bez dat — kolejność, nie kalendarz. Ciężary orientacyjne: '+
@@ -6317,7 +6525,7 @@ function renderDzis(){
       /* 126: dwa wyjścia poboczne w jednym rzędzie, nie w dwóch pełnych wierszach */
       '<div class="dwa"><button class="btn ghost sm" '+
         'onclick="openPick()">Inny dzień</button>'+
-      (zajetyOkres() && PLAN.K
+      (zajetyOkres() && PLAN.K && !ORDER.some(d => PLAN[d].grp === 'cale')
         ? '<button class="btn ghost sm" onclick="zacznijTrening(\'K\',true)">'+
           'Całe ciało · '+minutySesji('K', 12)+' min</button>' : '')+'</div>'+
     '</div></div>';
@@ -7120,6 +7328,7 @@ function zakwasyDnia(day, data){
   const dz = DB.daily.find(x => x.date === (data || today())) || {};
   const z = dz.zakwasy;
   if(!z || !PLAN[day]) return 0;
+  if(PLAN[day].grp === 'cale') return Math.max(z.nogi || 0, z.gora || 0);
   const grp = PLAN[day].grp === 'nogi' ? 'nogi' : 'gora';
   return z[grp] || 0;
 }
@@ -7197,12 +7406,14 @@ function suggestNext(naJutro){
   const yest = DB.workouts.filter(x=>x.date===przesun(ref,-1)).filter(x=>PLAN[x.day]).map(x=>PLAN[x.day].grp);
   const missing = ORDER.filter(d=>!doneDays.includes(d));
   let pool = missing.length ? missing : ORDER;
-  let cand = pool.filter(d=>!yest.includes(PLAN[d].grp));
+  /* wczoraj szła partia, którą rusza ten dzień — także góra po push (127) */
+  const bylaWczoraj = d => yest.some(g => kolidujaPartie(g, PLAN[d].grp));
+  let cand = pool.filter(d=>!bylaWczoraj(d));
   let clash = false;
   if(!cand.length){ cand = pool; clash = true; }
 
   const grpDate = g => {
-    const x = DB.workouts.filter(y => PLAN[y.day] && (PLAN[y.day].grp === g || PLAN[y.day].grp === 'cale')).slice(-1)[0];
+    const x = DB.workouts.filter(y => PLAN[y.day] && kolidujaPartie(PLAN[y.day].grp, g)).slice(-1)[0];
     return x ? x.date : '';
   };
 
@@ -7232,7 +7443,18 @@ function suggestNext(naJutro){
   const przerwaDni = ostatniZPlanu
     ? Math.round((new Date(ref+'T00:00:00') - new Date(ostatniZPlanu.date+'T00:00:00'))/864e5)
     : null;
-  const odNowa = przerwaDni != null && przerwaDni >= 7;
+  /* Tylko „Mój plan". W pozostałych (127) po przerwie idziemy dalej po kolei:
+     przy jednym treningu na tydzień restart za każdym razem oznaczałby, że
+     dalsze dni rotacji nie wypadają nigdy — tak w grudniu zniknęły nogi. */
+  const moj = planWlasny() || splitId() === 'moj';
+  /* Jeden trening na tydzień to nie powrót po przerwie, tylko rytm (127).
+     Gdy poprzednia sesja też wypadła po tygodniu wolnego, rotacja idzie dalej
+     — inaczej każda sesja startowała od góry i `pokrycie.js --dni=1` dawało
+     ZERO serii na nogi przez 12 tygodni. */
+  const przedostatni = ostatniZPlanu && DB.workouts.filter(x => PLAN[x.day] && x.date < ostatniZPlanu.date).slice(-1)[0];
+  const rytmTygodniowy = !!przedostatni &&
+    (new Date(ostatniZPlanu.date+'T00:00:00') - new Date(przedostatni.date+'T00:00:00'))/864e5 >= 7;
+  const odNowa = moj && przerwaDni != null && przerwaDni >= 7 && !rytmTygodniowy;
   /* Restart po przerwie zaczyna od początku rotacji — chyba że ostatnia
      sesja przed przerwą to był właśnie ten dzień. Wyjazd zaczynał się kiedyś
      od dnia push i kończył dniem push; po powrocie aplikacja proponowała
@@ -7247,7 +7469,7 @@ function suggestNext(naJutro){
   const kolejka = wKolejce(nastepnyPoKolei);
 
   const zakw = (DB.daily.find(x => x.date === ref) || {}).zakwasy || {};
-  const bolace = g => (g === 'nogi' ? (zakw.nogi || 0) : (zakw.gora || 0)) >= 2;
+  const bolace = g => (g === 'nogi' ? (zakw.nogi || 0) : g === 'cale' ? Math.max(zakw.nogi || 0, zakw.gora || 0) : (zakw.gora || 0)) >= 2;
   /* Nogi po bieganiu (123) — liczone na dzień, który planujemy. */
   const poBiegu = nogiPoBiegach(ref);
 
@@ -7271,7 +7493,7 @@ function suggestNext(naJutro){
   const zalegly = d => dniOd(d) >= ZALEGLY_PO;
   const jestZaleglosc = kolejka.some(zalegly);
   const wolny = d => !(!zalegly(d) && jestZaleglosc) &&
-                     !yest.includes(PLAN[d].grp) && !bolace(PLAN[d].grp);
+                     !bylaWczoraj(d) && !bolace(PLAN[d].grp);
 
   /* WARUNKI MAJĄ HIERARCHIĘ, a wcześniej jej nie miały.
 
@@ -7322,13 +7544,20 @@ function suggestNext(naJutro){
   if(yest.includes('cale')) return {day:null, rest:true, week:w, phase:p,
     head:'Dziś wolne',
     why:['Wczoraj było całe ciało — każda partia potrzebuje teraz 48 godzin.',
-         'Jutro możesz zrobić kolejne całe ciało albo wrócić do rotacji.'],
+         moj ? 'Jutro możesz zrobić kolejne całe ciało albo wrócić do rotacji.' : 'Kolejny trening najwcześniej jutro.'],
+    notes:[]};
+  /* Każdy dzień planu rusza to, co wczoraj (np. całe ciało dzień po push) —
+     wolne, a nie trening „mimo 48 h". W „Moim planie" to się nie zdarza. */
+  if(!moj && yest.length && ORDER.every(bylaWczoraj)) return {day:null, rest:true, week:w, phase:p,
+    head:'Dziś wolne',
+    why:['Każdy dzień Twojego planu rusza partie z wczoraj, a one potrzebują 48 godzin.',
+         'Kolejny trening najwcześniej jutro.'],
     notes:[]};
   if(podRzad >= 3) return {day:null, rest:true, week:w, phase:p, blok:true,
     head:'Dziś wolne',
     why:['Trzy dni treningu z rzędu — to koniec bloku, nie przypadek.',
-         'Tak wygląda tydzień, o który prosiłeś: push, pull, nogi, wolne, push, pull, wolne. '+
-         'Jutro rusza druga połowa.'],
+         moj ? 'Tak wygląda tydzień, o który prosiłeś: push, pull, nogi, wolne, push, pull, wolne. '+
+         'Jutro rusza druga połowa.' : 'Jutro idziesz dalej po kolei.'],
     notes:[]};
 
   const nogiWczoraj = yest.includes('nogi');
@@ -7336,7 +7565,7 @@ function suggestNext(naJutro){
   if(!dozwolone.length) return {day:null, rest:true, week:w, phase:p,
     head:'Dziś wolne',
     why:['Wczoraj były nogi, a jedyny dzień, który wypada po kolei, to znowu nogi.',
-         'Czworogłowe i dwugłowe potrzebują pełnych 48 godzin. Zrób spokojny bieg albo nic — jutro wraca push.'],
+         'Czworogłowe i dwugłowe potrzebują pełnych 48 godzin. Zrób spokojny bieg albo nic — jutro '+(moj ? 'wraca push.' : 'kolejny trening.')],
     notes:[]};
 
   const pominiete = [];
@@ -7352,14 +7581,14 @@ function suggestNext(naJutro){
           (dniOd(najstarszy) >= 999 ? 'od początku planu' : dniOd(najstarszy)+' dni')]);
         continue;
       }
-      if(pas.doba && yest.includes(PLAN[d].grp)){
+      if(pas.doba && bylaWczoraj(d)){
         pominiete.push([d, 'wczoraj szła ta sama partia']); continue;
       }
       /* Świeży ciężki bieg: nogi ustępują dniowi góry, jeśli jakiś jest wolny.
          Ten sam pas co zakwasy — przy braku innego dnia nogi wracają, a lżejsze
          ciężary załatwia `dostosuj`. */
       if(pas.zakwasy && PLAN[d].grp === 'nogi' && poBiegu.ciezko &&
-         dozwolone.some(x => PLAN[x].grp !== 'nogi' && !yest.includes(PLAN[x].grp) && !bolace(PLAN[x].grp))){
+         dozwolone.some(x => PLAN[x].grp !== 'nogi' && !bylaWczoraj(x) && !bolace(PLAN[x].grp))){
         pominiete.push([d, 'nogi po bieganiu (' + poBiegu.opis + ') — przesuwam je na następny trening']);
         continue;
       }
@@ -7383,7 +7612,7 @@ function suggestNext(naJutro){
   if(!odNowa && day && day !== 'W' && day !== 'M'){
     const boje = bojeCzekaja(ref).map(b => b.d);      /* bój zrobiony w K już nie czeka */
     const czeka = BOJ_CZEKA_DNI.filter(d => dozwolone.includes(d) && boje.includes(d) &&
-        dniOd(d) < 999 && dniOd(d) > dniOd(day) && !yest.includes(PLAN[d].grp) && !bolace(PLAN[d].grp) &&
+        dniOd(d) < 999 && dniOd(d) > dniOd(day) && !bylaWczoraj(d) && !bolace(PLAN[d].grp) &&
         !(PLAN[d].grp === 'nogi' && poBiegu.ciezko))      /* nogi po ciężkim biegu czekają dalej */
       .sort((a, b) => dniOd(b) - dniOd(a));
     if(czeka.length){
@@ -7412,22 +7641,23 @@ function suggestNext(naJutro){
     : 'Po kolei wypadał '+nastepnyPoKolei+', ale '+
       pominiete.map(([d,p]) => d+' — '+p).join('; ')+'. Dlatego dziś '+day+'.');
   why.push(missing.length
-    ? 'W tym tygodniu zrobiłeś '+doneWeek.length+' z '+ORDER.length+' treningów. Brakuje: '+missing.join(', ')+'.'
+    /* liczymy dni TEGO planu: po zmianie planu (127) wychodziło „2 z 2, brakuje: H, J" */
+    ? 'W tym tygodniu zrobiłeś '+(ORDER.length-missing.length)+' z '+ORDER.length+' treningów. Brakuje: '+missing.join(', ')+'.'
     : 'Plan tygodnia wykonany w całości. To trening z kolejnej rotacji.');
-  if(yest.length && !clash) why.push('Wczoraj trenowałeś '+yest.join(' i ')+' — dziś inna partia, żeby dać jej 48 h.');
+  if(yest.length && !clash) why.push('Wczoraj: '+yest.map(g => NAZWA_PARTII[g] || g).join(' i ')+' — dziś inna partia, żeby dać jej 48 h.');
   {
     const mojaGrp = PLAN[day].grp;
     const ost = grpDate(mojaGrp);
     const druga = mojaGrp === 'nogi' ? 'góra' : 'nogi';
     const ostD = grpDate(druga);
-    if(!ost) why.push('Partia „'+mojaGrp+'" nie była jeszcze trenowana w tym bloku.');
+    if(!ost) why.push('Partia „'+(NAZWA_PARTII[mojaGrp] || mojaGrp)+'" nie była jeszcze trenowana w tym bloku.');
     else {
       const dni = Math.round((new Date(ref) - new Date(ost)) / 864e5);
       const dniD = ostD ? Math.round((new Date(ref) - new Date(ostD)) / 864e5) : null;
       /* To zdanie kończyło się kiedyś na „dlatego dziś ta pierwsza" — a od kiedy
          o wyborze dnia decyduje kolejność, a nie ranking odpoczynku, było to
          po prostu nieprawdą. Zostaje sama informacja. */
-      why.push('Partia „'+mojaGrp+'" odpoczywa '+dni+' '+(dni===1?'dzień':'dni')+
+      why.push('Partia „'+(NAZWA_PARTII[mojaGrp] || mojaGrp)+'" odpoczywa '+dni+' '+(dni===1?'dzień':'dni')+
         (dniD != null ? ', „'+druga+'" '+dniD+'.' : '.'));
     }
   }
@@ -7677,6 +7907,7 @@ function renderSub(){
   if(SUB==='pick') bezpiecznie('renderPick', renderPick);
   if(SUB==='sug')  bezpiecznie('renderSuggest', renderSuggest);
   if(SUB==='plan') bezpiecznie('renderPlanPelny', renderPlanPelny);
+  if(SUB==='plany') bezpiecznie('renderPlany', renderPlany);
   if(SUB==='run')  bezpiecznie('renderRun', renderRun);
   if(SUB==='sum')  bezpiecznie('renderSummary', renderSummary);
   if(SUB==='hist') bezpiecznie('renderHist', renderHist);
@@ -8130,7 +8361,83 @@ function listaDni(s){
       (ile == null ? 'jeszcze nie było' : 'ostatnio ' + kiedyDni(ile)) + '</small></span><i>›</i></button>';
   };
   return '<div class="hsek"><span>TWOJE DNI</span><span>' + ORDER.join(' → ') + '</span></div>' +
-    '<div class="lista">' + ORDER.concat(dniPozaRotacja()).map(wiersz).join('') + '</div>';
+    '<div class="lista">' + ORDER.concat(dniPozaRotacja()).map(wiersz).join('') + wierszPlanu() + '</div>';
+}
+
+/* ============================================================
+   WYBÓR PLANU (127)
+   Historia, ciężary i rekordy zostają: silnik liczy je z ćwiczeń, nie z dni.
+   ============================================================ */
+function nazwaPlanu(){ return planWlasny() ? 'Plan z pliku' : SPLITY[splitId()].n; }
+function wierszPlanu(){
+  return '<button class="wrz" onclick="setSub(\'plany\')"><span><b>Zmień plan</b><small>teraz: ' +
+    esc(nazwaPlanu()) + '</small></span><i>›</i></button>';
+}
+function treningiNaTydzien(){
+  return DB.workouts.filter(w => w.date > daysAgo(28) && w.date <= today()).length / 4;
+}
+function polecanySplit(){
+  const n = treningiNaTydzien();
+  return n < 3.5 ? 'cale' : n < 4.5 ? 'goradol' : 'moj';
+}
+function wybierzSplit(id){
+  if(!SPLITY[id] || planWlasny()) return;
+  if(id === 'wlasny' && dniWlasne().length < 2){ toast('Najpierw wybierz co najmniej dwa dni'); return; }
+  DB.settings.split = id;
+  DB.nastepny = null;            /* propozycja policzona dla starej rotacji */
+  zastosujPlan(); save();
+  pushWyslijTresc(true);         /* poranne powiadomienie też mówi o nowym planie */
+  toast('Plan: ' + SPLITY[id].n);
+  setSub('hub');
+}
+function przelaczDzien(d){
+  const l = dniWlasne(), i = l.indexOf(d);
+  if(splitId() === 'wlasny' && i >= 0 && l.length <= 2){ toast('Rotacja musi mieć co najmniej dwa dni'); return; }
+  if(i >= 0) l.splice(i, 1); else l.push(d);
+  DB.settings.mojeDni = l;
+  if(splitId() === 'wlasny') DB.nastepny = null;
+  zastosujPlan(); save(); renderPlany();
+}
+function renderPlany(){
+  const box = document.getElementById('planyBody');
+  if(!box) return;
+  if(planWlasny()){
+    box.innerHTML = '<h2>Wybierz plan</h2><div class="tip">Używasz planu wczytanego z pliku. ' +
+      'Żeby wybrać gotowy, wróć do wbudowanego w Dane → Plan.</div>';
+    return;
+  }
+  const akt = splitId(), pol = polecanySplit(), f = phaseOf(tydzienPlanu());
+  const serie = d => PLAN[d].slots.reduce((a, x) => a + x.s[f], 0);
+  const ile = x => x.od === x.do ? x.od + '× w tygodniu' : x.od + '–' + x.do + '× w tygodniu';
+  let h = '<h2>Wybierz plan</h2>' +
+    '<div class="tip">Ostatnie 4 tygodnie: średnio <b>' + fmtKg(Math.round(treningiNaTydzien() * 10) / 10) +
+    '</b> treningu w tygodniu. Do tego pasuje <b>' + esc(SPLITY[pol].n) + '</b>. ' +
+    'Historia i ciężary zostają przy każdej zmianie.</div>';
+  Object.keys(SPLITY).forEach(id => {
+    const x = SPLITY[id], dni = dniSplitu(id);
+    h += '<div class="card"><div class="plg"><b>' + esc(x.n) + '</b>' +
+      (id === akt ? '<em>Twój plan</em>' : id === pol ? '<em class="pol">Pasuje do Ciebie</em>' : '') + '</div>' +
+      '<div class="hm">' + (x.od ? ile(x) + ' · ' : '') + esc(x.o) + '</div>';
+    if(id === 'wlasny'){
+      h += '<details' + (dni.length ? ' open' : '') + '><summary>Wybierz dni</summary>' +
+        Object.keys(PLAN).filter(d => !PLAN[d].wycofany && !PLAN[d].pozaRotacja).map(d => {
+          const i = dni.indexOf(d);
+          return '<button class="wrz" aria-pressed="' + (i >= 0) + '" onclick="przelaczDzien(\'' + d + '\')"><span><b>' +
+            esc(PLAN[d].name) + '</b><small>' + serie(d) + ' serii · ~' + minutySesji(d, serie(d)) + ' min</small></span>' +
+            (i >= 0 ? '<em>' + (i + 1) + '</em>' : '<i>+</i>') + '</button>';
+        }).join('') + '</details>';
+    } else {
+      h += dni.map(d => '<details><summary>' + esc(PLAN[d].name) + '<small>' + serie(d) + ' serii · ~' +
+          minutySesji(d, serie(d)) + ' min</small></summary>' +
+        PLAN[d].slots.filter(sl => sl.s[f] > 0).map(sl => '<div class="plc"><span>' +
+          esc(sl.fixed || sl.preferowany || sl.pool[0]) + '</span><span>' + esc(sl.t[f]) + '</span></div>').join('') +
+        '</details>').join('');
+    }
+    if(id !== akt) h += '<button class="btn' + (id === pol ? '' : ' ghost') + ' sm" onclick="wybierzSplit(\'' + id +
+      '\')">Wybierz: ' + esc(x.n) + '</button>';
+    h += '</div>';
+  });
+  box.innerHTML = h;
 }
 
 /* Deload i synchronizacja w jednym pasku. Oba są ważne, ale żaden nie jest
@@ -10737,7 +11044,7 @@ function nogiDnia(data){
   if(DB.workouts.some(w => w.date===data && PLAN[w.day] && /^(nogi|cale)$/.test(PLAN[w.day].grp)))
     return 'zrobione';
   const n = DB.nastepny;
-  if(n && n.data===data && PLAN[n.dzien] && PLAN[n.dzien].grp==='nogi')
+  if(n && n.data===data && PLAN[n.dzien] && /^(nogi|cale)$/.test(PLAN[n.dzien].grp))
     return 'planowane';
   return null;
 }
