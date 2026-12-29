@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
-<meta name="theme-color" content="#070b18">
+<meta name="theme-color" content="#f5f5f3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Trening</title>
@@ -47,7 +47,7 @@
   --acc:#7c9cff; --acc2:#5f7fe8; --on-acc:#070b18;
   --ok:#5ef2c7; --warn:#ffc53d; --bad:#ff5c8a; --run:#b98cff;
   --info:#5ef2c7; --cyan:#5ef2c7; --warm:#ffb86b;
-  --glow:rgba(124,156,255,.45);
+  --glow:rgba(22,24,28,.45);
   --safe-b: env(safe-area-inset-bottom, 0px);
 }
 *{box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -69,7 +69,7 @@ button,.hub,.rpeb,.btn{transition:transform .12s,filter .12s}
 
 /* Świeżo dodana seria błyska na zielono — to jedyne potwierdzenie, jakie
    naprawdę jest potrzebne: „zapisało się". */
-@keyframes blysk{0%{background:rgba(124,156,255,.30)}100%{background:transparent}}
+@keyframes blysk{0%{background:rgba(22,24,28,.30)}100%{background:transparent}}
 .srow.nowa{animation:blysk .55s ease-out}
 
 body{margin:0;padding:0;background:var(--bg);color:var(--txt);
@@ -471,7 +471,7 @@ nav svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2;
 
 .empty{text-align:center;color:var(--dim);padding:34px 20px;font-size:14px;line-height:1.5}
 .note{font-size:12px;color:var(--dim);line-height:1.45}
-.tip{background:rgba(124,156,255,.09);border-left:3px solid var(--acc);
+.tip{background:rgba(22,24,28,.09);border-left:3px solid var(--acc);
   padding:11px 13px;border-radius:0 10px 10px 0;font-size:12.5px;
   color:#bcd4f0;line-height:1.5;margin-bottom:11px}
 .tip.warn{background:rgba(255,179,64,.09);border-left-color:var(--warn);color:#ffdca8}
@@ -508,7 +508,7 @@ nav svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2;
 .sgt{display:inline-block;font-size:10px;font-weight:800;padding:3px 7px;
   border-radius:6px;margin-top:7px;letter-spacing:.4px}
 .sgt.up{background:rgba(62,207,142,.16);color:var(--ok)}
-.sgt.hold{background:rgba(124,156,255,.16);color:var(--acc)}
+.sgt.hold{background:rgba(22,24,28,.16);color:var(--acc)}
 .sgt.down{background:rgba(255,107,107,.16);color:var(--bad)}
 .sgt.new{background:rgba(139,155,180,.16);color:var(--dim)}
 .sgt.coach{background:rgba(185,140,255,.18);color:var(--run)}
@@ -522,7 +522,7 @@ nav svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2;
 .wstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:12px}
 .wd{background:var(--card);border:1px solid var(--line);border-radius:10px;
   padding:7px 2px 6px;text-align:center}
-.wd.t{background:rgba(124,156,255,.16);border-color:var(--acc)}
+.wd.t{background:rgba(22,24,28,.16);border-color:var(--acc)}
 .wd.r{background:rgba(185,140,255,.14);border-color:var(--run)}
 .wd.now{box-shadow:0 0 0 1.5px var(--txt) inset}
 .wd.fut{opacity:.42}
@@ -537,10 +537,10 @@ nav svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2;
 .exacts{display:flex;gap:7px;margin:10px 0 4px}
 .mini{background:var(--card2);border:1px solid var(--line);border-radius:8px;
   padding:7px 11px;font-size:12px;font-weight:650;color:var(--acc);flex:1}
-.wu{background:rgba(124,156,255,.08);border-radius:8px;padding:7px 10px;
+.wu{background:rgba(22,24,28,.08);border-radius:8px;padding:7px 10px;
   font-size:11.5px;color:#bcd4f0;margin-bottom:8px;line-height:1.45}
-.wubtn{display:block;width:100%;margin-top:7px;background:rgba(124,156,255,.18);
-  border:1px solid rgba(124,156,255,.4);border-radius:7px;padding:7px;
+.wubtn{display:block;width:100%;margin-top:7px;background:rgba(22,24,28,.18);
+  border:1px solid rgba(22,24,28,.4);border-radius:7px;padding:7px;
   font-size:11.5px;font-weight:700;color:var(--acc)}
 .srow.rek .sn{background:var(--ok);color:#04211a;font-weight:800}
 .cwnota{font-size:11.5px;color:var(--dim);padding:7px 10px;margin:2px 0 8px;border-radius:9px;
@@ -693,7 +693,7 @@ nav svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2;
   border-radius:999px;padding:8px 12px;font-size:12.5px;font-weight:700;
   max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chip small{color:var(--dim);font-weight:600;margin-left:5px}
-.chip.on{background:rgba(124,156,255,.15);border-color:var(--acc);color:var(--acc)}
+.chip.on{background:rgba(22,24,28,.15);border-color:var(--acc);color:var(--acc)}
 
 
 /* ============================================================
@@ -727,19 +727,19 @@ h2{font-size:11px}
 .card,.ex,.hub{margin-bottom:13px}
 .card{-webkit-backdrop-filter:none;backdrop-filter:none}
 .dzien{border-radius:24px}
-.ex.done{border-color:rgba(124,156,255,.45)}
+.ex.done{border-color:rgba(22,24,28,.45)}
 
 /* --- przyciski: pigulki --- */
 .btn{border-radius:999px;background:var(--acc);color:var(--on-acc);
   padding:15px;font-weight:800;letter-spacing:.02em;
-  box-shadow:0 0 24px -6px rgba(124,156,255,.45)}
-.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 0 24px -6px rgba(22,24,28,.45)}
+.btn.ghost{background:transparent;border:1px solid var(--line);
   color:var(--dim);box-shadow:none}
 .btn.sm{padding:12px}
 .back,.pill,.badge,.rpeb,.chip,.segm button,.mini,.tbtn{border-radius:999px}
 .badge{background:var(--acc);color:var(--on-acc);letter-spacing:.06em}
 .back{background:var(--card2);border:1px solid var(--line);padding:9px 14px}
-.mini{border-radius:999px;border:1px solid rgba(255,255,255,.12);
+.mini{border-radius:999px;border:1px solid var(--line);
   background:transparent;padding:10px 16px}
 .tip .btn.ghost,.tip .btn.sm{padding:11px 18px;width:auto;min-width:160px}
 
@@ -749,8 +749,8 @@ h2{font-size:11px}
 
 /* --- RPE: rzad pigulek --- */
 .rpeb{border-radius:16px;background:var(--card2);border:1px solid var(--line)}
-.rpeb.on{background:rgba(124,156,255,.15);border-color:var(--acc);color:var(--acc);
-  box-shadow:0 0 18px -6px rgba(124,156,255,.6)}
+.rpeb.on{background:rgba(22,24,28,.15);border-color:var(--acc);color:var(--acc);
+  box-shadow:0 0 18px -6px rgba(22,24,28,.6)}
 
 /* --- pola liczbowe: ciemniejsze niz karta, jak w makiecie --- */
 .step button{background:var(--card2);color:var(--acc);border-color:var(--line)}
@@ -766,17 +766,17 @@ h2{font-size:11px}
 .tbar{background:var(--cyan);color:#04201a;border-radius:24px;
   box-shadow:0 0 26px -6px rgba(94,242,199,.55)}
 .tbar.done{background:var(--acc);color:var(--on-acc);
-  box-shadow:0 0 26px -6px rgba(124,156,255,.6)}
+  box-shadow:0 0 26px -6px rgba(22,24,28,.6)}
 .tbtn{background:rgba(0,0,0,.18)}
 
 /* --- nawigacja: szklana, aktywna pozycja swieci --- */
 nav{background:rgba(7,11,24,.92);-webkit-backdrop-filter:blur(16px);
-  backdrop-filter:blur(16px);border-top:1px solid rgba(255,255,255,.07)}
+  backdrop-filter:blur(16px);border-top:1px solid var(--line)}
 nav button{letter-spacing:.08em;text-transform:uppercase;font-size:9.5px}
 nav button.on{color:var(--acc)}
-nav button.on svg{filter:drop-shadow(0 0 7px rgba(124,156,255,.55))}
+nav button.on svg{filter:drop-shadow(0 0 7px rgba(22,24,28,.55))}
 header{background:rgba(7,11,24,.92);-webkit-backdrop-filter:blur(16px);
-  backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.07)}
+  backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
 
 /* --- ramki informacyjne ---
 
@@ -787,7 +787,7 @@ header{background:rgba(7,11,24,.92);-webkit-backdrop-filter:blur(16px);
    Domyslna ramka jest wiec neutralna, a kolor dostaje tylko ta, ktora
    naprawde cos znaczy. */
 .tip{background:var(--card);border:1px solid var(--line);
-  border-left:3px solid rgba(255,255,255,.14);
+  border-left:3px solid var(--line);
   border-radius:4px 16px 16px 4px;color:#d7dbe2;margin-bottom:13px}
 .tip.ok{background:var(--card);border-left-color:var(--acc);color:#e4eccd}
 .tip.warn{background:rgba(255,197,61,.08);border-left-color:var(--warn);color:#ffe3ad}
@@ -814,7 +814,7 @@ header{background:rgba(7,11,24,.92);-webkit-backdrop-filter:blur(16px);
        sluzy rozpoznaniu dnia. Ale akcja glowna ma byc w kazdym dniu tym samym
        kolorem, inaczej „zielony przycisk" przestaje cokolwiek znaczyc. --- */
 .dzien .start{background:var(--acc);color:var(--on-acc);
-  box-shadow:0 0 28px -6px rgba(124,156,255,.5)}
+  box-shadow:0 0 28px -6px rgba(22,24,28,.5)}
 
 /* --- kafelki z pierscieniem: etykieta w wersalikach pod spodem --- */
 .kafel2 .etyk{font-size:10px;letter-spacing:.09em;margin-top:6px}
@@ -823,7 +823,7 @@ header{background:rgba(7,11,24,.92);-webkit-backdrop-filter:blur(16px);
    ============================================================ */
 /* --- pasek tygodnia: kolor partii, krótka nazwa, da się dotknąć --- */
 .wd{border-radius:14px;padding:8px 2px 7px;min-height:62px}
-.wd.t{background:var(--wdt,rgba(124,156,255,.12));border-color:var(--wd,var(--acc));cursor:pointer}
+.wd.t{background:var(--wdt,rgba(22,24,28,.12));border-color:var(--wd,var(--acc));cursor:pointer}
 .wd.t .wdc{color:var(--wd,var(--acc))}
 .wd.r{cursor:pointer}
 .wd.now{box-shadow:0 0 0 1.5px var(--txt) inset}
@@ -897,7 +897,7 @@ header{background:rgba(7,11,24,.92);-webkit-backdrop-filter:blur(16px);
 .sk-seg i{display:block;height:6px;border-radius:99px;background:var(--acc)}
 .sk-seg{position:relative}
 .sk-seg::before{content:'';position:absolute;left:0;right:0;top:8px;height:6px;border-radius:99px;background:var(--card2);z-index:-1}
-.sk-seg.teraz::before{background:rgba(124,156,255,.28)}
+.sk-seg.teraz::before{background:rgba(22,24,28,.28)}
 .sk-segi{position:relative;z-index:0}
 .sk-postep small{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);font-weight:600;margin-top:2px}
 .sk-ik{width:46px;height:46px;border-radius:15px;background:var(--card);display:flex;align-items:center;justify-content:center;flex:none;color:var(--txt)}
@@ -911,7 +911,7 @@ header{background:rgba(7,11,24,.92);-webkit-backdrop-filter:blur(16px);
 .sk-cel{font-size:15px;color:var(--dim);font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .sk-cel b{color:var(--txt)}
 .sk-tag{font-size:11px;font-weight:800;padding:4px 8px;border-radius:8px;background:var(--card2);color:var(--dim)}
-.sk-tag.acc{background:rgba(124,156,255,.14);color:var(--acc)}
+.sk-tag.acc{background:rgba(22,24,28,.14);color:var(--acc)}
 .sk-why{font-size:13px;color:var(--dim);margin-top:8px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
 .sk-why.on{-webkit-line-clamp:unset;display:block}
 .sk-kropki{display:flex;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
@@ -919,7 +919,7 @@ header{background:rgba(7,11,24,.92);-webkit-backdrop-filter:blur(16px);
 .sk-kropki span.zrob{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
 .sk-kropki span.teraz{border-color:var(--acc);color:var(--acc)}
 .sk-chipy{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.sk-chip{font-size:13px;font-weight:700;padding:7px 10px;border-radius:10px;background:rgba(124,156,255,.10);color:var(--txt);border:1px solid rgba(124,156,255,.25)}
+.sk-chip{font-size:13px;font-weight:700;padding:7px 10px;border-radius:10px;background:rgba(22,24,28,.10);color:var(--txt);border:1px solid rgba(22,24,28,.25)}
 .sk-chip.wu{background:var(--card2);border-color:transparent;color:var(--dim)}
 
 .sk-duze{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
@@ -953,7 +953,7 @@ header{background:rgba(7,11,24,.92);-webkit-backdrop-filter:blur(16px);
 .sk-cw .sk-wielki{position:sticky;bottom:10px;z-index:5}
 .sk-wielki{width:100%;height:68px;margin-top:16px;border-radius:24px;background:var(--acc);color:var(--on-acc);
   font-size:19px;font-weight:900;letter-spacing:.03em;display:flex;align-items:center;justify-content:center;gap:12px;
-  box-shadow:0 12px 34px -6px rgba(124,156,255,.4)}
+  box-shadow:0 12px 34px -6px rgba(22,24,28,.4)}
 .sk-wielki:active{transform:scale(.98)}
 .sk-wielki svg{width:26px;height:26px}
 .sk-nawi{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 6px;font-size:12.5px;color:var(--dim2);font-weight:600}
@@ -965,7 +965,7 @@ header{background:rgba(7,11,24,.92);-webkit-backdrop-filter:blur(16px);
 .sk-koniec{text-align:center;padding:26px 4px 6px}
 .sk-medal{width:88px;height:88px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;
   background:radial-gradient(circle at 35% 30%,#c9d6ff,var(--acc) 55%,#4d6be0);color:var(--on-acc);font-size:40px;font-weight:900;
-  box-shadow:0 0 0 10px rgba(124,156,255,.12),0 0 60px rgba(124,156,255,.35)}
+  box-shadow:0 0 0 10px rgba(22,24,28,.12),0 0 60px rgba(22,24,28,.35)}
 .sk-koniec h2{font-size:26px;font-weight:900;letter-spacing:-.03em;text-transform:none;color:var(--txt)}
 /* Rozgrzewka ogólna ma sens przed pierwszą serią; potem w trybie skupienia
    tylko spycha kartę w dół. W liście zostaje jak była. */
@@ -987,7 +987,7 @@ header{background:rgba(7,11,24,.92);-webkit-backdrop-filter:blur(16px);
 /* przerwa na cały ekran */
 .pprz{display:none;position:fixed;inset:0;z-index:80;flex-direction:column;align-items:center;overflow-y:auto;
   padding:calc(env(safe-area-inset-top,0px) + 26px) 16px calc(var(--safe-b) + 20px);
-  background:radial-gradient(90% 60% at 50% 34%,rgba(94,242,199,.10),rgba(7,11,24,0) 70%),var(--bg)}
+  background:var(--bg)}
 .pprz.on{display:flex;animation:skCien .25s}
 .pp-nag{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--dim)}
 .pp-zapis{font-size:14px;color:var(--dim);margin-top:6px}
@@ -1020,7 +1020,7 @@ header{background:rgba(7,11,24,.92);-webkit-backdrop-filter:blur(16px);
 .hsek span:last-child{color:var(--dim2);letter-spacing:.06em}
 #s-hub .wstrip{margin-bottom:6px}
 .nowaw{display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:12px;
-  padding:10px 14px;border-radius:14px;background:rgba(124,156,255,.08);border:1px solid rgba(124,156,255,.22);
+  padding:10px 14px;border-radius:14px;background:rgba(22,24,28,.08);border:1px solid rgba(22,24,28,.22);
   color:var(--dim);font-size:13px;text-align:left}
 .nowaw b{color:var(--acc)}
 .nowaw > b{font-weight:800;letter-spacing:.06em}
@@ -1049,9 +1049,9 @@ header{background:rgba(7,11,24,.92);-webkit-backdrop-filter:blur(16px);
 .km-gw{text-align:center;margin:18px 0 4px}
 .km-medal{width:92px;height:92px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;
   background:radial-gradient(circle at 35% 30%,#c9d6ff,var(--acc) 55%,#4d6be0);color:var(--on-acc);font-size:42px;font-weight:900;
-  box-shadow:0 0 0 10px rgba(124,156,255,.12),0 0 60px rgba(124,156,255,.35);animation:kmPuls 2.4s ease-in-out 3}
+  box-shadow:0 0 0 10px rgba(22,24,28,.12),0 0 60px rgba(22,24,28,.35);animation:kmPuls 2.4s ease-in-out 3}
 .km-medal.rek{font-size:44px}
-@keyframes kmPuls{50%{box-shadow:0 0 0 18px rgba(124,156,255,.05),0 0 80px rgba(124,156,255,.45)}}
+@keyframes kmPuls{50%{box-shadow:0 0 0 18px rgba(22,24,28,.05),0 0 80px rgba(22,24,28,.45)}}
 .km-t{font-size:30px;font-weight:900;letter-spacing:-.03em}
 .km-s{color:var(--dim);margin-top:4px;font-size:14px}
 .km-staty{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
@@ -1063,7 +1063,7 @@ header{background:rgba(7,11,24,.92);-webkit-backdrop-filter:blur(16px);
 .km-por.ok b{color:var(--acc)}
 .km-por.warn b{color:var(--warn)}
 .km-rek{display:flex;align-items:center;gap:12px;margin-bottom:8px;padding:13px 15px;border-radius:20px;font-weight:700;
-  background:linear-gradient(90deg,rgba(124,156,255,.16),rgba(124,156,255,.03));border:1px solid rgba(124,156,255,.35)}
+  background:linear-gradient(90deg,rgba(22,24,28,.16),rgba(22,24,28,.03));border:1px solid rgba(22,24,28,.35)}
 .km-rek i{font-style:normal;font-size:22px}
 .km-rek div{flex:1;min-width:0}
 .km-rek small{display:block;color:var(--dim);font-weight:500;font-size:12.5px;margin-top:2px}
@@ -1073,7 +1073,7 @@ header{background:rgba(7,11,24,.92);-webkit-backdrop-filter:blur(16px);
 .km-nast .s{color:var(--dim);font-size:13px;margin-top:2px}
 .km-chip{font-size:12px;font-weight:800;padding:6px 10px;border-radius:99px;background:var(--acc);color:var(--on-acc);white-space:nowrap}
 .km-gotowe{width:100%;height:64px;margin-top:16px;border-radius:20px;background:var(--acc);color:var(--on-acc);
-  font-size:18px;font-weight:900;letter-spacing:.04em;box-shadow:0 10px 30px -6px rgba(124,156,255,.4)}
+  font-size:18px;font-weight:900;letter-spacing:.04em;box-shadow:0 10px 30px -6px rgba(22,24,28,.4)}
 
 /* przewijanie zostaje w okienku, nie przechodzi na stronę pod spodem (112) */
 .sk-arkusz,.pprz,.modal,.sheet{overscroll-behavior:contain}
@@ -1091,7 +1091,7 @@ nav{position:relative;margin:0 12px calc(var(--safe-b) + 8px);border-radius:24px
   background:rgba(17,26,49,.82)!important;box-shadow:0 14px 34px rgba(0,0,0,.45)}
 nav button{position:relative;z-index:1;border-radius:18px;transition:color .3s}
 .navk{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/4);border-radius:18px;
-  background:rgba(124,156,255,.16);transition:transform .45s cubic-bezier(.3,1.3,.5,1);z-index:0}
+  background:rgba(22,24,28,.16);transition:transform .45s cubic-bezier(.3,1.3,.5,1);z-index:0}
 @keyframes wejdz114{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes luk114{from{stroke-dasharray:0 999}}
 .wejscie > *, .wejscie > .sub.on > *, .wejscie #coachBox > *, .wejscie #reportBody > *{
@@ -1204,6 +1204,79 @@ nav button{position:relative;z-index:1;border-radius:18px;transition:color .3s}
 a{color:var(--acc)}
 #dRestBtns{display:grid!important;grid-template-columns:repeat(4,1fr)}
 #dRestBtns .note{grid-column:1/-1}
+
+/* ============================================================
+   STYL „ZESZYT" (126). Filip, 29 grudnia 2026: „zmieniamy całkowicie styl
+   (…) to musi być prosty jakiś styl. Nie takie kolorowe (…) niebiesko-
+   -fioletowe" i potem, po makiecie z samą zmianą barw: „zmieniłeś po prostu
+   kolory. Nie o to mi chodzi". Wzór: makieta/makieta-prosta.html (trzecie
+   podejście) — jasne tło, zwykłe listy z cienką kreską, czarny przycisk
+   główny, zieleń TYLKO dla „zrobione / w górę". Bez poświat i gradientów.
+   Blok stoi na końcu arkusza i nadpisuje wcześniejsze reguły; opisy starych
+   palet wyżej zostają jako historia decyzji.
+   ============================================================ */
+:root{
+  --bg:#f5f5f3; --card:#ffffff; --card2:#efefec; --line:rgba(20,22,26,.09);
+  --txt:#16181c; --dim:#6b7078; --dim2:#a2a6ad;
+  --acc:#16181c; --acc2:#000000; --on-acc:#ffffff;
+  --ok:#1f9d55; --warn:#b7791f; --bad:#d1344b; --run:#6d5bd0;
+  --info:#1f9d55; --cyan:#0e7c86; --warm:#c2671d;
+  --glow:rgba(0,0,0,0);
+}
+html,body{background:var(--bg);color:var(--txt)}
+/* listy zamiast kafelków */
+.lista{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.wrz{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;
+  background:var(--card);border:0;border-bottom:1px solid var(--line);padding:13px 15px;
+  color:var(--txt);font:inherit;cursor:pointer}
+.lista .wrz:last-child{border-bottom:0}
+.wrz b{display:block;font-size:15.5px;font-weight:650}
+.wrz small{display:block;color:var(--dim);font-size:12.5px;margin-top:2px}
+.wrz i{font-style:normal;color:var(--dim2);font-size:20px;flex-shrink:0;margin-left:10px}
+.wrz em{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  background:var(--txt);color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:1px}
+#coachBox>.wrz{border:1px solid var(--line);border-radius:14px;margin-top:10px}
+/* ćwiczenia dnia na karcie */
+.cwdnia{margin:0 0 14px;border-top:1px solid var(--line)}
+.cwdnia div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;
+  border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.cwdnia b{font-weight:600;font-size:14.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cwdnia span{color:var(--dim);font-size:13.5px;white-space:nowrap}
+/* dolne wejścia jako wiersze */
+.hubmini{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:18px}
+.hubmini .hub{flex-direction:row;align-items:center;gap:12px;border:0;border-radius:0;padding:13px 15px;width:100%;box-shadow:none}
+.hubmini .hub .ic{background:var(--card2)}
+/* nagłówek i pasek zakładek: płaskie, na tle strony, bez szkła i cienia */
+header{background:var(--bg)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.htitle{color:var(--txt);background:none;-webkit-text-fill-color:currentColor}
+nav{margin:0!important;border-radius:0!important;border:0!important;border-top:1px solid var(--line)!important;
+  background:var(--card)!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;
+  padding:6px 6px calc(var(--safe-b) + 6px)!important}
+nav button.on{color:var(--txt)}
+nav button.on svg{filter:none}
+.navk{background:var(--card2);bottom:calc(var(--safe-b) + 6px)}
+/* karta dnia: biała, bez gradientu i wirującej poświaty; nazwa atramentem */
+.dzien{border:1px solid var(--line)!important;border-radius:16px!important;box-shadow:none!important}
+.dzien .gora{background:none!important}
+.dzien .gora::after{display:none}
+.dzien .nazwa{color:var(--txt)!important}
+.dzien .dol .dwa{display:flex;gap:8px;margin-top:8px}
+.dzien .dol .dwa .btn{flex:1;margin:0!important}
+.start{box-shadow:none!important;border-radius:12px!important}
+.btn,.btn.ghost{box-shadow:none}
+/* teksty, które były jasne pod ciemne tło */
+.tip,.tip.ok,.tip.warn,.tip.bad,.tip.rn{color:var(--txt);background:var(--card)}
+.tip.warn{background:#fbf5e6}.tip.bad{background:#fbecee}.tip.rn{background:#f1effb}
+.btn.ok,.prtag,.srow.rek .sn,.toast{color:#fff}
+.serie i.warn{color:#9a5a12}.serie i.bad{color:#b3263c}
+.qa{color:var(--txt)}
+.lista .wrz{border-radius:0}
+.serie i.ok{color:#17703d}
+#dodajLista .wrz{border:1px solid var(--line);margin-top:-1px}
+#dodajLista .etyk{margin:16px 0 8px!important}
+/* przerwa na cały ekran: bez miętowej poświaty; łuk atramentem, po czasie zielony */
+.pp-ring circle#ppLuk{filter:none}
+.sk-medal,.km-medal{background:var(--txt)!important;box-shadow:none!important}
 </style>
 </head>
 <body>
@@ -1246,11 +1319,8 @@ a{color:var(--acc)}
          czy dzis byl trening — bo pytanie „co robie jutro" pada najczesciej
          WIECZOREM PO treningu, czyli dokladnie wtedy, gdy plan na dzis
          jest juz zuzyty. -->
-    <button class="hub" onclick="setSub('plan')">
-      <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/><circle cx="19" cy="19" r="2"/></svg></div>
-      <div><div class="tt">Plan treningowy</div>
-        <div class="ss" id="hubPlanSub">Cała rotacja i ćwiczenia na każdy dzień</div></div>
-    </button>
+    <!-- 126: kafel „Plan treningowy” zastąpiła lista „Twoje dni” (listaDni) —
+         każdy wiersz otwiera ten dzień w planie. -->
     </div>
 
     <!-- Historia zwinięta. Sześć wpisów zajmowało pół ekranu, a realnie
@@ -2871,8 +2941,8 @@ function planWlasny(){ return !!(DB && DB.plan && !walidujPlan(DB.plan).length);
    („2026-08-06.10") jest długa, obcinała się w widoku i różniła od
    poprzedniej wersji jednym znakiem na końcu — nie dało się na oko
    stwierdzić, czy wgranie zadziałało. Licznik rośnie i widać go od razu. */
-const WERSJA = '125';
-const WERSJA_DATA = '2026-12-23';
+const WERSJA = '126';
+const WERSJA_DATA = '2026-12-29';
 const KEY = 'trening_v1';
 const SESKEY = 'trening_ses';        /* sesja w toku — osobno, zapisywana po każdej serii */
 let DB = null, SES = null, SUB = 'hub';
@@ -5650,7 +5720,7 @@ function renderKolejne(s){
   if(!dni.length) return '';
   return '<div class="dalej">' + dni.map((x, i) => {
     if(!x.dzien)
-      return '<div class="dk wolne" style="--dzien-a:#4a9eff;--dzien-t:rgba(124,156,255,.13)">'+
+      return '<div class="dk wolne" style="--dzien-a:#4a9eff;--dzien-t:rgba(22,24,28,.13)">'+
         '<div class="de">'+x.etyk+'</div>'+ sylwetkaMini(null) +
         '<div class="dn">Wolne</div><div class="dl">regeneracja</div></div>';
     const b = barwaDnia(x.dzien);
@@ -5943,13 +6013,15 @@ function odradzamDzis(){
    Pull cyjan, nogi pomarancz, gora fiolet: cztery odcinki kola barw, ktore
    na czerni rozroznia sie katem oka, bez czytania litery dnia. */
 const BARWY_DNI = {
-  push: {a:'#7c9cff', t:'rgba(124,156,255,.12)'},
-  pull: {a:'#5ef2c7', t:'rgba(94,242,199,.13)'},
-  nogi: {a:'#ffb86b', t:'rgba(255,184,107,.15)'},
+  /* 126: barwy dni przyciemnione pod jasne tło — te same odcienie (niebieski,
+     zielony, piaskowy, różowy), ale czytelne jako tekst na bieli. */
+  push: {a:'#2f5fd0', t:'rgba(47,95,208,.09)'},
+  pull: {a:'#0f8a6a', t:'rgba(15,138,106,.10)'},
+  nogi: {a:'#b8691a', t:'rgba(184,105,26,.10)'},
   /* Dzien „gora" laczy push i pull, wiec nie moze pozyczyc koloru zadnego
      z nich — inaczej w pasku tygodnia dwa rozne dni wygladalyby tak samo. */
-  gora: {a:'#ff8fd1', t:'rgba(167,139,250,.15)'},
-  cale: {a:'#ff8fd1', t:'rgba(255,143,209,.13)'}
+  gora: {a:'#a8407f', t:'rgba(168,64,127,.09)'},
+  cale: {a:'#a8407f', t:'rgba(168,64,127,.09)'}
 };
 function barwaDnia(d){
   const g = (PLAN[d] || {}).grp;
@@ -6004,7 +6076,7 @@ function sylwetkaMini(dzien, cwiczenia){
   '.sylw-mini .gl polygon{fill:var(--dzien-a,#3ddc84)}'+
   '.sylw-mini .pob polygon{fill:var(--dzien-a,#3ddc84);opacity:.42}'+
   '.sylw-mini .nic polygon{fill:#1e2937}'+
-  '.sylw-mini .hd polygon{fill:#26313f}'+
+  '.sylw-mini .hd polygon{fill:#c9c9c5}'+
   '</style>'+
   SYL_FIGURA(SYL_PRZOD, sh, hd)+
   '</svg>';
@@ -6092,7 +6164,7 @@ function renderDzis(){
      „zrobione" ma pierwszeństwo, dlatego to sprawdzenie jest po niej. */
   const prz = przerwaOtwarta();
   if(prz)
-    return '<div class="dzien" style="--dzien-a:#4a9eff;--dzien-t:rgba(124,156,255,.13)">'+
+    return '<div class="dzien" style="--dzien-a:#4a9eff;--dzien-t:rgba(22,24,28,.13)">'+
       '<div class="gora">'+ sylwetkaMini(null) +
         '<div class="tresc">'+
           '<div class="hm" style="letter-spacing:1.4px;font-size:9.5px">PRZERWA</div>'+
@@ -6126,7 +6198,7 @@ function renderDzis(){
     const dalej = s.blok ? (suggestNext(true) || {}) : {};
     /* Dzień wolny: nic dziś nie ruszasz, więc sylwetka jest cała szara.
        To nie jest brak danych — to jest odpowiedź. */
-    return '<div class="dzien" style="--dzien-a:#4a9eff;--dzien-t:rgba(124,156,255,.13)">'+
+    return '<div class="dzien" style="--dzien-a:#4a9eff;--dzien-t:rgba(22,24,28,.13)">'+
       '<div class="gora">'+ sylwetkaMini(null) +
         '<div class="tresc">'+
           '<div class="hm" style="letter-spacing:1.4px;font-size:9.5px">PLAN NA DZIŚ</div>'+
@@ -6198,6 +6270,12 @@ function renderDzis(){
   const kropka = !maOdp ? 'var(--dim)'
     : g.pkt >= 85 ? 'var(--acc)' : g.pkt >= 55 ? '#ffc53d' : '#e5484d';
 
+  /* Bez zapisanego planu lista ćwiczeń idzie prosto z silnika (buildDay) —
+     to te same pozycje i ciężary, które pokaże sesja po „Rozpocznij". */
+  let cwDnia = gp ? gp.cwiczenia : [];
+  if(!cwDnia.length && PLAN[dzien]){
+    try { const tp = tydzienPlanu(); cwDnia = buildDay(dzien, phaseOf(tp), tp) || []; } catch(e){ cwDnia = []; }
+  }
   return '<div class="dzien" style="--dzien-a:'+b.a+';--dzien-t:'+b.t+'">'+
     '<div class="gora">'+
       sylwetkaMini(dzien, gp && gp.cwiczenia.map(e => e.name)) +
@@ -6224,15 +6302,24 @@ function renderDzis(){
          z rana") i żółty pasek „Brakuje z dziś". Trzy komunikaty o jednej
          rzeczy uczą tylko tego, żeby ich nie czytać. Zostaje kafelek — bo
          to w niego się dotyka, żeby dane wpisać. */
-      (gp ? '<div class="hm" style="display:flex;margin-bottom:10px">'+
-              '<span class="autor '+(gp.sprawdzony?'trener':'apka')+'" '+
-              'style="margin-left:auto">'+(gp.sprawdzony?'TRENER':'APLIKACJA')+'</span></div>' : '')+
+      /* 126: karta dnia mówi, CO dziś robisz — ćwiczenie, serie, ciężar —
+         zamiast plakietki „APLIKACJA/TRENER", która nic nie znaczyła bez
+         rozwinięcia planu. To pierwsza rzecz, o którą pyta się przed wyjściem
+         na siłownię; dotąd trzeba było zacząć trening, żeby ją zobaczyć. */
+      (cwDnia.length ? '<div class="cwdnia">' + cwDnia.map(e => {
+        const sr = e.serie != null ? e.serie : (e.sug && e.sug.sets);
+        const pw = e.powt != null ? e.powt : (e.sug && e.sug.r);
+        const c = e.ciezar !== undefined ? e.ciezar : (e.sug && e.sug.w);
+        return '<div><b>' + esc(e.name) + '</b><span>' + (sr || '—') + ' × ' + (pw || '—') +
+          (c ? ' · ' + fmtKg(c) + ' kg' : '') + '</span></div>';
+      }).join('') + '</div>' : '')+
       '<button class="start" onclick="openSuggest()">ROZPOCZNIJ TRENING</button>'+
-      '<button class="btn ghost sm" style="width:100%;margin-top:7px" '+
-        'onclick="openPick()">Wolę dziś inny dzień</button>'+
+      /* 126: dwa wyjścia poboczne w jednym rzędzie, nie w dwóch pełnych wierszach */
+      '<div class="dwa"><button class="btn ghost sm" '+
+        'onclick="openPick()">Inny dzień</button>'+
       (zajetyOkres() && PLAN.K
-        ? '<button class="btn ghost sm" style="width:100%;margin-top:7px" onclick="zacznijTrening(\'K\',true)">'+
-          'Mało czasu? Całe ciało · ok. '+minutySesji('K', 12)+' min</button>' : '')+
+        ? '<button class="btn ghost sm" onclick="zacznijTrening(\'K\',true)">'+
+          'Całe ciało · '+minutySesji('K', 12)+' min</button>' : '')+'</div>'+
     '</div></div>';
 }
 
@@ -7095,7 +7182,9 @@ function suggestNext(naJutro){
   if(todayDone.length) return {day:null, rest:true, week:w, phase:p,
     head:'Dziś już trenowałeś',
     why:['Zrobiłeś dziś '+todayDone.map(x=>x.day+' — '+dayName2(x.day)).join(' i ')+'.',
-         'Drugi trening tego samego dnia po roku przerwy nie doda nic poza zmęczeniem. Zrób spokojny bieg albo odpocznij.'],
+         /* 126: było „po roku przerwy" — prawda w sierpniu, w grudniu po 41
+            treningach już tylko dziwne zdanie. */
+         'Drugi trening tego samego dnia nie doda nic poza zmęczeniem. Zrób spokojny bieg albo odpocznij.'],
     notes:[]};
 
   const last = DB.workouts[DB.workouts.length-1];
@@ -7980,9 +8069,8 @@ function renderHub(){
     bezpieczneHtml('renderWeekStrip', () => { const t = renderWeekStrip();
       document.getElementById('weekStrip').innerHTML = ''; return t; }) +
     komunikatyHub(syncBox) +
-    '<div class="krata trzy">' + kafelGotowosc() + kafelKalorii() + kafelBialka() + '</div>' +
+    wierszGotowosci() +
     (BIALKO_ROZW ? bezpieczneHtml('kafelMakro', kafelMakro) : '') +
-    bezpieczneHtml('kafelRegeneracja', () => kafelRegeneracja(s)) +
     /* Rozwinięcie musi wyjść ZARAZ POD kafelkiem, który dotknąłeś. Wersja 40
        doklejała je na końcu ekranu — dotykało się pierścienia, a panel
        otwierał się kilka ekranów niżej i wyglądało to na brak reakcji. */
@@ -7995,9 +8083,54 @@ function renderHub(){
        razem z resztą trendów; na głównej pokazywał losowy bój i częściej
        stał na „+0%" niż mówił cokolwiek. */
     planBox +
-    bezpieczneHtml('renderKolejne', () => renderKolejne(s)) +
+    bezpieczneHtml('listaDni', () => listaDni(s)) +
     renderBraki() + coach + odpBox + czekaBox + renderPrzeloz() +
     bezpieczneHtml('kratkiTygodni', () => kratkiTygodni(12));
+}
+
+/* PORZĄDKI NA EKRANIE GŁÓWNYM (126). Filip, 29 grudnia: „najbardziej mi zależy,
+   żebyś to uporządkował (…) żeby tam nie było jakichś losowych okienek, nie
+   wiadomo skąd". Z głównej znikają rzeczy, których nie używa albo które mają
+   własne miejsce:
+   - pierścienie kalorii i białka pokazują się tylko, gdy w ostatnich 7 dniach
+     był wpisany choć jeden posiłek (od 18 września nie było żadnego, a dwa
+     zera wisiały na głównej codziennie),
+   - gotowość bez danych nie zajmuje kafelka z prośbą „wpisz dane" — dane
+     wpisuje się w Dzienniku; gdy są, zostaje jeden wiersz z liczbą,
+   - sylwetka regeneracji przeszła do Raport → Mięśnie, gdzie stoi reszta
+     obrazu mięśni,
+   - trzy kafelki „POTEM" i kafel „Plan treningowy" zastąpiła zwykła lista
+     dni: nazwa, kiedy ostatnio, dotknięcie otwiera dzień w planie. */
+function jadlOstatnio(){
+  const od = daysAgo(7);
+  return (DB.posilki || []).some(x => x && (x.date || x.data || '') >= od);
+}
+function wierszGotowosci(){
+  if(jadlOstatnio())
+    return '<div class="krata trzy">' + kafelGotowosc() + kafelKalorii() + kafelBialka() + '</div>';
+  const g = gotowosc();
+  if(g.nieznana) return '';
+  const pkt = g.pkt;
+  const kolor = pkt >= 85 ? 'var(--ok)' : pkt >= 55 ? 'var(--warn)' : 'var(--bad)';
+  return '<button class="wrz" onclick="przelaczPoranne()"><span><b>Gotowość ' +
+    '<span style="color:' + kolor + '">' + pkt + '</span>/100</b>' +
+    '<small>' + esc((g.powody || []).slice(0, 2).map(x => x[1]).join(' · ') || 'bez zastrzeżeń') +
+    '</small></span><i>›</i></button>';
+}
+function listaDni(s){
+  const gp = planDoPokazania();
+  const nast = (gp && gp.dzien) || (s && s.day) || null;
+  const dzis = today();
+  const wiersz = d => {
+    if(!PLAN[d]) return '';
+    const ost = DB.workouts.filter(w => w.day === d).slice(-1)[0];
+    const ile = ost ? Math.round((new Date(dzis + 'T00:00:00') - new Date(ost.date + 'T00:00:00')) / 864e5) : null;
+    return '<button class="wrz" onclick="otworzDzienWPlanie(\'' + d + '\')"><span><b>' +
+      esc(dayName2(d)) + (d === nast ? ' <em>następny</em>' : '') + '</b><small>' +
+      (ile == null ? 'jeszcze nie było' : 'ostatnio ' + kiedyDni(ile)) + '</small></span><i>›</i></button>';
+  };
+  return '<div class="hsek"><span>TWOJE DNI</span><span>' + ORDER.join(' → ') + '</span></div>' +
+    '<div class="lista">' + ORDER.concat(dniPozaRotacja()).map(wiersz).join('') + '</div>';
 }
 
 /* Deload i synchronizacja w jednym pasku. Oba są ważne, ale żaden nie jest
@@ -8922,7 +9055,7 @@ function malujPrzerwePelna(){
       (ost ? '<div class="pp-zapis">Zapisane: <b>'+esc(fmtSet(ost, cwT.name))+'</b> ✓</div>' : '')+
       '<div class="pp-ring"><svg viewBox="0 0 300 300">'+
         '<circle cx="150" cy="150" r="134" fill="none" stroke="#18233f" stroke-width="18"/>'+
-        '<circle id="ppLuk" cx="150" cy="150" r="134" fill="none" stroke="'+(koniec ? '#7c9cff' : '#5ef2c7')+'" stroke-width="18" '+
+        '<circle id="ppLuk" cx="150" cy="150" r="134" fill="none" stroke="'+(koniec ? '#1f9d55' : '#16181c')+'" stroke-width="18" '+
           'stroke-linecap="round" stroke-dasharray="842" stroke-dashoffset="0"/></svg>'+
         '<div class="pp-czas"><b class="num" id="ppCzas">'+(koniec ? 'Start' : fmtTime(left))+'</b>'+
           '<span>'+(koniec ? 'idź w serię' : 'z '+fmtTime(T_LEN))+'</span></div></div>'+
@@ -9550,9 +9683,11 @@ function renderDodajListe(){
     const opis = b
       ? 'ostatnio ' + (L.bw ? '' : fmtKg(b.w) + ' kg × ') + b.r + ' — ' + plDate(x.ost.date)
       : 'jeszcze nie robione';
-    return '<button class="btn ghost sm" style="width:100%;text-align:left;margin-top:6px" '+
+    /* 126: zwykły wiersz listy (klasa wrz; „wd" to dzień w pasku tygodnia) (jak kontakty w telefonie) zamiast owalnego
+       guzika na każdą pozycję — trzydzieści owali pod rząd czytało się źle. */
+    return '<button class="wrz" '+
       'onclick="dodajZBiblioteki(\''+esc(x.n).replace(/'/g,"\\'")+'\')">'+
-      esc(x.n)+'<div class="note" style="margin-top:2px">'+esc(opis)+'</div></button>';
+      '<span><b>'+esc(x.n)+'</b><small>'+esc(opis)+'</small></span><i>›</i></button>';
   };
   const naglowek = t => '<div class="etyk" style="margin:12px 0 0">'+t+'</div>';
   const k = kandydaciDoDodania();
@@ -9639,7 +9774,11 @@ function zamienCwiczenie(i){
   renderSession();
   setTimeout(() => {
     const el = document.getElementById('dodajBox');
-    if(el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth', block:'center'});
+    /* 126: było block:'center' — przy liście na trzy ekrany środek wypadał
+       w połowie pozycji, a tytuł, pole szukania i filtry partii (biceps,
+       triceps…) zostawały nad ekranem. Stąd wrażenie „wyskakuje mi zupełnie
+       co innego" i „nie mogę zaznaczyć samego bicepsu". */
+    if(el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth', block:'start'});
   }, 60);
 }
 
@@ -9980,7 +10119,7 @@ function raportSesji(w, opcje){
 /* Konfetti z samego CSS: kilkadziesiąt prostokątów spada raz (animacja
    bez powtórzeń) i znika. Przy „ogranicz ruch" w iOS nie ma go wcale. */
 function konfettiHtml(n){
-  const kol = ['#7c9cff', '#5ef2c7', '#ffb86b', '#ffffff', '#ff5c8a'];
+  const kol = ['#16181c', '#1f9d55', '#b8691a', '#9a9da3', '#2f5fd0'];   /* 126: konfetti w barwach jasnego stylu, biel na bieli byłaby niewidoczna */
   let h = '';
   for(let k = 0; k < n; k++){
     const x = (k * 37 + 11) % 100, op = (k * 53) % 100 / 100;
@@ -13109,7 +13248,7 @@ function bodyMap(cov, tryb){
   '.m{cursor:pointer}'+
   '.m.wybr polygon{stroke:#fff;stroke-width:1.5}'+
   /* skala objętości */
-  '.none polygon{fill:#1c2836}'+
+  '.none polygon{fill:#dfdfdb}'+
   '.low polygon{fill:#e5484d}'+
   '.ok polygon{fill:#3ddc84}'+
   '.over polygon{fill:#b98cff}'+
@@ -13118,9 +13257,9 @@ function bodyMap(cov, tryb){
   '.schodzi polygon{fill:#ffb86b}'+
   '.prawie polygon{fill:#ffc53d}'+
   '.gotowe polygon{fill:#3ddc84}'+
-  '.nigdy polygon{fill:#1c2836}'+
+  '.nigdy polygon{fill:#dfdfdb}'+
   /* niemierzone: głowa, szyja, kolana, przywodziciele */
-  '.hd polygon{fill:#26313f}'+
+  '.hd polygon{fill:#c9c9c5}'+
   '.lb{fill:#5d6b80;font-size:9px;font-weight:700;text-anchor:middle;letter-spacing:.6px}'+
   '</style>'+
   '<g transform="translate(5,6)">'+SYL_FIGURA(SYL_PRZOD, sh, hd)+'</g>'+
@@ -13930,7 +14069,8 @@ function renderReport(){
       '<div><b class="'+(rpeTyg==null?'':rpeTyg<=sufitFazy(p)?'ok':'warn')+'">'+
         (rpeTyg==null?'—':fmtKg(Math.round(rpeTyg*10)/10))+'</b><span>RPE / '+sufitFazy(p)+'</span></div>'+
     '</div>'+
-    (zmiana != null
+    /* 126: tydzień bez żadnej serii nie jest „-100%" — jest nierozpoczęty */
+    (zmiana != null && cv > 0
       ? '<div class="hm" style="margin:-6px 0 12px">Objętość '+(zmiana>=0?'+':'')+zmiana+
         '% wobec poprzedniego tygodnia'+(rCur.length?' · biegi '+rCur.length+'/2':'')+'</div>'
       : '') + rozbicieSilowni;
@@ -13948,7 +14088,8 @@ function renderReport(){
   if(sek === 'tydzien' && rows.length) h+='<h2>Główne boje</h2><div class="card">'+rows.join('')+
     '<div class="note" style="margin-top:10px">Tylko boje, bo tylko one nie rotują — akcesoria zmieniają się, więc ich nie da się porównywać tydzień do tygodnia.</div></div>';
 
-  if(sek === 'cialo'){ h+=renderCoverage(); h+=renderTrendy(); }
+  /* 126: sylwetka regeneracji przyszła tu z ekranu głównego */
+  if(sek === 'cialo'){ h+=bezpieczneHtml('kafelRegeneracja', () => kafelRegeneracja(suggestNext())); h+=renderCoverage(); h+=renderTrendy(); }
 
   const sl=avg(dCur.map(d=>d.sleep));
   const rh=avg(dCur.map(d=>d.rhr)), rhP=avg(dPrev.map(d=>d.rhr));
